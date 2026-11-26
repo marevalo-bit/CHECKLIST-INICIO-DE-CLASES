@@ -1530,6 +1530,385 @@
       }
     }
 
+    // 25 ACTIVIDADES MAESTRAS NORMALIZADAS (A-FOR-SERV-0104 v03)
+    const DESGLOSE_MAESTRO_ACTIVIDADES = [
+      // ETAPA 1: ANTES DEL INICIO DE CICLO (15 ACTIVIDADES)
+      {
+        id: "ACT-01",
+        tplId: "TPL-001",
+        orden: 1,
+        nombre: "1. Carpeta Matrícula",
+        area: "Gestión de Procesos",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-001-1", orden: 1, texto: "Reglamento interno del alumno", hora: "18:00", area: "Gestión de Procesos" },
+          { id: "TPL-001-2", orden: 2, texto: "Políticas de reembolso y/o devoluciones", hora: "18:00", area: "Gestión de Procesos" },
+          { id: "TPL-001-3", orden: 3, texto: "Términos y Condiciones", hora: "18:00", area: "Gestión de Procesos" },
+          { id: "TPL-001-4", orden: 4, texto: "Croquis de sede", hora: "18:00", area: "Gestión de Procesos" }
+        ]
+      },
+      {
+        id: "ACT-02",
+        tplId: "TPL-002",
+        orden: 2,
+        nombre: "2. Definir tutores",
+        area: "Director de Sede",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-002-1", orden: 1, texto: "Envío Formato de asignación de tutores a correos institucionales", hora: "18:00", area: "Director de Sede" }
+        ]
+      },
+      {
+        id: "ACT-03",
+        tplId: "TPL-003",
+        orden: 3,
+        nombre: "3. Carpetas Drive & Chats",
+        area: "Sistemas",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-003-1", orden: 1, texto: "Creación de carpetas en Drive", hora: "13:00", area: "Sistemas" },
+          { id: "TPL-003-2", orden: 2, texto: "Creación de Espacios de Google Chat para alumnos", hora: "13:00", area: "Sistemas" },
+          { id: "TPL-003-3", orden: 3, texto: "Creación de Comunidades para padres", hora: "13:00", area: "Sistemas" },
+          { id: "TPL-003-4", orden: 4, texto: "Agregar a los alumnos en los espacios de Google Chat", hora: "13:00", area: "Sistemas" }
+        ]
+      },
+      {
+        id: "ACT-04",
+        tplId: "TPL-004",
+        orden: 4,
+        nombre: "4. Tutores campaña",
+        area: "Ventas",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-004-1", orden: 1, texto: "Enviar correo con lista de tutores de apoyo al área de Ventas", hora: "13:00", area: "Ventas" }
+        ]
+      },
+      {
+        id: "ACT-05",
+        tplId: "TPL-005",
+        orden: 5,
+        nombre: "5. Actualizar Croquis",
+        area: "Director de Sede",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-005-1", orden: 1, texto: "Actualizar el croquis con la numeración de cada aula", hora: "18:00", area: "Director de Sede" },
+          { id: "TPL-005-2", orden: 2, texto: "Actualizar lista de salones (Nombre del tutor / Ciclo / Aula)", hora: "18:00", area: "Director de Sede" }
+        ]
+      },
+      {
+        id: "ACT-06",
+        tplId: "TPL-006",
+        orden: 6,
+        nombre: "6. Mural y Salones",
+        area: "Director de Sede",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-006-1", orden: 1, texto: "Colocar un mural del croquis en la puerta de la sede", hora: "18:00", area: "Director de Sede" },
+          { id: "TPL-006-2", orden: 2, texto: "Colocar en cada piso la lista correspondiente de salones", hora: "18:00", area: "Director de Sede" }
+        ]
+      },
+      {
+        id: "ACT-07",
+        tplId: "TPL-007",
+        orden: 7,
+        nombre: "7. Lista Tutores Intranet",
+        area: "Sistemas",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-007-1", orden: 1, texto: "Actualizar Lista de Tutores en Intranet según asignación", hora: "18:00", area: "Sistemas" }
+        ]
+      },
+      {
+        id: "ACT-08",
+        tplId: "TPL-008",
+        orden: 8,
+        nombre: "8. Dar acceso a tutores",
+        area: "Sistemas & Digitalización",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-008-1", orden: 1, texto: "Agregar rol tutor y asesor ventas para accesos a Drive", hora: "18:00", area: "Sistemas" },
+          { id: "TPL-008-2", orden: 2, texto: "Agregar a tutores a los grupos de Pases de Salida", hora: "18:00", area: "Sistemas" },
+          { id: "TPL-008-3", orden: 3, texto: "Dar acceso al Drive de materiales (Digitalización)", hora: "13:00", area: "Digitalización de contenido" }
+        ]
+      },
+      {
+        id: "ACT-09",
+        tplId: "TPL-009",
+        orden: 9,
+        nombre: "9. Carpetas y Formatos",
+        area: "Evaluación y Control",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-009-1", orden: 1, texto: "Actualizar carpetas de Ev. Desempeño según tutor", hora: "13:00", area: "Evaluación y Control" }
+        ]
+      },
+      {
+        id: "ACT-10",
+        tplId: "TPL-010",
+        orden: 10,
+        nombre: "10. Confirmar accesos",
+        area: "Director de Sede",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-010-1", orden: 1, texto: "Responder al correo de Asignación indicando verificación", hora: "18:00", area: "Director de Sede" }
+        ]
+      },
+      {
+        id: "ACT-11",
+        tplId: "TPL-011",
+        orden: 11,
+        nombre: "11. Envío de material",
+        area: "Producción",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-011-1", orden: 1, texto: "Enviar libros, boletines y guías de clase a los tutores el viernes previo al inicio de clases", hora: "18:00", area: "Producción" },
+          { id: "TPL-011-2", orden: 2, texto: "Enviar exámenes y fichas ópticas a los tutores el viernes previo al inicio de clases", hora: "18:00", area: "Producción" }
+        ]
+      },
+      {
+        id: "ACT-12",
+        tplId: "TPL-012",
+        orden: 12,
+        nombre: "12. Material a docentes",
+        area: "Tutores",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-012-1", orden: 1, texto: "Enviar al docente las guías de clase por WhatsApp", hora: "18:00", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-13",
+        tplId: "TPL-013",
+        orden: 13,
+        nombre: "13. Info al docente",
+        area: "Tutores",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-013-1", orden: 1, texto: "Enviar datos de aula, ciclo y enlace por WhatsApp", hora: "18:00", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-14",
+        tplId: "TPL-014",
+        orden: 14,
+        nombre: "14. Grupos de Chat",
+        area: "Tutores",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-014-1", orden: 1, texto: "Agendar y agregar a padres en las Comunidades de WhatsApp", hora: "18:00", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-15",
+        tplId: "TPL-015",
+        orden: 15,
+        nombre: "15. Bienvenida padres",
+        area: "Tutores",
+        etapa: "ANTES",
+        subactividades: [
+          { id: "TPL-015-1", orden: 1, texto: "Dar mensaje de bienvenida a padres y alumnos", hora: "09:00", area: "Tutores" },
+          { id: "TPL-015-2", orden: 2, texto: "Mensaje recordatorio para que los alumnos ingresen a los links ubicados en la descripción de los grupos correspondientes", hora: "09:00", area: "Tutores" }
+        ]
+      },
+
+      // ETAPA 2: DURANTE LA PRIMERA SEMANA (8 ACTIVIDADES)
+      {
+        id: "ACT-16",
+        tplId: "TPL-016",
+        orden: 16,
+        nombre: "16. Entrega del material al alumno y pasar asistencia",
+        area: "Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-016-1", orden: 1, texto: "Aula Virtual: Enviar un recordatorio a los alumnos indicando que el material está en el campus virtual y grupo de WhatsApp. Reenviar los libros digitales que se encuentran en las carpetas y pasar lista de asistencia por zoom (L - V 7:45 a. m.)", hora: "07:45", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-17",
+        tplId: "TPL-017",
+        orden: 17,
+        nombre: "17. Entrega del material al alumno y pasar asistencia",
+        area: "Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-017-1", orden: 1, texto: "Aula Presencial: Entregar material impreso al alumno (L - V 7:59 a. m.). Pasar lista de asistencia a las 09:00 a. m. (Con lista impresa)", hora: "07:59", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-18",
+        tplId: "TPL-018",
+        orden: 18,
+        nombre: "18. Orientación de padres y alumnos",
+        area: "Director de Sede y Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-018-1", orden: 1, texto: "Orientar el ingreso al aula a alumnos y/o padres:\n\n- Primera semana:\nLos tutores orientarán los 2 primeros días desde las 07:05 a. m. hasta las 8:00 a. m. (la cantidad de tutores será de acuerdo a la necesidad por sede)\n\nNota: Como mínimo debe haber 1 tutor asignados. Nunca debería quedar solo vigilancia en la entrada de los alumnos.\n\nNota: Director solo deberá supervisar.", hora: "07:05", area: "Director de Sede y Tutores" }
+        ]
+      },
+      {
+        id: "ACT-19",
+        tplId: "TPL-019",
+        orden: 19,
+        nombre: "19. Agregar alumnos a Grupos de Google Chat y a los padres a las comunidades de WhatsApp",
+        area: "Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-019-1", orden: 1, texto: "Actualizar los contactos todos los días a las 8:00 am - 8:30 am. Turno tarde: 4:30pm", hora: "08:00", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-20",
+        tplId: "TPL-020",
+        orden: 20,
+        nombre: "20. Dar charla de sistema de trabajo",
+        area: "Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-020-1", orden: 1, texto: "Sistema VONEX, Normas de convivencia, Study Time, Sistema de evaluación (durante la 1ra semana desde el martes a las 7:45 a.m.)", hora: "07:45", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-21",
+        tplId: "TPL-021",
+        orden: 21,
+        nombre: "21. Mostrar el video tutorial del campus",
+        area: "Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-021-1", orden: 1, texto: "Mostrar el video tutorial del campus el dia lunes en la salida (o cuando sea necesario)", hora: "13:00", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-22",
+        tplId: "TPL-022",
+        orden: 22,
+        nombre: "22. Entrevistas individuales para alumnos incorporados",
+        area: "Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-022-1", orden: 1, texto: "Llevar a cabo conversaciones individuales con los alumnos que no asistieron en los primeros dias o no asistieron a las charlas de inducción", hora: "09:00", area: "Tutores" }
+        ]
+      },
+      {
+        id: "ACT-23",
+        tplId: "TPL-023",
+        orden: 23,
+        nombre: "23. Realizar la evaluación diagnóstica",
+        area: "Tutores",
+        etapa: "DURANTE",
+        subactividades: [
+          { id: "TPL-023-1", orden: 1, texto: "Durante la segunda semana, se destinará un día exclusivamente para la evaluación de los estudiantes", hora: "09:00", area: "Tutores" }
+        ]
+      },
+
+      // ETAPA 3: DESPUÉS DEL INICIO (2 ACTIVIDADES)
+      {
+        id: "ACT-24",
+        tplId: "TPL-024",
+        orden: 24,
+        nombre: "24. Tutores que apoyan en campaña (Cierre de accesos)",
+        area: "Ventas",
+        etapa: "DESPUES",
+        subactividades: [
+          { id: "TPL-024-1", orden: 1, texto: "Enviar correo para quitar los accesos a los tutores de apoyo. Deberá enviar correo con la información de tutores para apoyo (DNI, Apellidos y Nombres). Dirigido a: helpdesk@hnc.pe, evelasquez@hnc.pe, tesoreria@hnc.pe, evaluacion@hnc.pe", hora: "12:00", area: "Ventas" }
+        ]
+      },
+      {
+        id: "ACT-25",
+        tplId: "TPL-025",
+        orden: 25,
+        nombre: "25. Reunión de padres",
+        area: "Tutores",
+        etapa: "DESPUES",
+        subactividades: [
+          { id: "TPL-025-1", orden: 1, texto: "Citar a una reunión de padres en quinta semana", hora: "20:30", area: "Tutores" }
+        ]
+      }
+    ];
+
+    /**
+     * Normaliza cadenas para comparaciones robustas e insensibles a mayúsculas y tildes
+     */
+    function normalizarTexto(txt) {
+      return (txt || '')
+        .toString()
+        .trim()
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    /**
+     * Comprueba si un rol asignado a una tarea coincide con el rol filtrado
+     */
+    function coincideRol(rolFiltro, rolItem) {
+      if (!rolFiltro || rolFiltro === 'TODOS') return true;
+      const f = normalizarTexto(rolFiltro);
+      const it = normalizarTexto(rolItem || '');
+      
+      if (f.includes('DIRECTOR') || f.includes('TUTOR')) {
+        return it.includes('DIRECTOR') || it.includes('TUTOR');
+      }
+      if (f.includes('DIGITALIZ')) {
+        return it.includes('DIGITALIZ');
+      }
+      if (f.includes('PROCES')) {
+        return it.includes('PROCES');
+      }
+      if (f.includes('SISTEMA')) {
+        return it.includes('SISTEMA');
+      }
+      if (f.includes('VENTA')) {
+        return it.includes('VENTA');
+      }
+      if (f.includes('EVALUA') || f.includes('CONTROL')) {
+        return it.includes('EVALUA') || it.includes('CONTROL');
+      }
+      if (f.includes('PRODUC')) {
+        return it.includes('PRODUC');
+      }
+      return it.includes(f) || f.includes(it);
+    }
+
+    /**
+     * Resuelve el estado real de una subactividad contra _BD_SEGUIMIENTO
+     */
+    function obtenerEstadoSubactividad(act, sub, codigoSede, idChecklist) {
+      const seg = MOCK_STATE.seguimientoReal || {};
+      const chkFiltro = (idChecklist && idChecklist !== 'TODOS') ? idChecklist : null;
+
+      // 1. Registro directo por ID de subactividad (ej. TPL-001-1)
+      const subKeys = [sub?.id, sub?.tplId].filter(Boolean);
+      for (const k of subKeys) {
+        if (seg[k] && seg[k][codigoSede]) {
+          const r = seg[k][codigoSede];
+          if (!chkFiltro || r.checklistId === chkFiltro || r.checklistId === 'CHK-ACTIVO') {
+            return r;
+          }
+        }
+      }
+
+      // 2. Registro heredado de la actividad padre (ej. TPL-001 o ACT-01)
+      const parentKeys = [act?.tplId, act?.id, `ACT-${String(act?.orden).padStart(2, '0')}`].filter(Boolean);
+      for (const k of parentKeys) {
+        if (seg[k] && seg[k][codigoSede]) {
+          const r = seg[k][codigoSede];
+          if (!chkFiltro || r.checklistId === chkFiltro || r.checklistId === 'CHK-ACTIVO') {
+            return r;
+          }
+        }
+      }
+
+      return { estado: 'PENDIENTE', evidencia: '', nota: '', fecha: '' };
+    }
+
+    /**
+     * Actualiza dinámicamente los chips de conteo por etapa según el rol filtrado
+     */
+
+    // ESTADO GLOBAL DE EXPANSIÓN DE SUBACTIVIDADES EN LA MATRIZ TÁCTICA
+    let actividadesExpandidasSet = new Set(DESGLOSE_MAESTRO_ACTIVIDADES.map(a => a.id));
+
     // CONMUTADOR DE PESTAÑAS
     function switchTab(tabId) {
       MOCK_STATE.tabActivo = tabId;
@@ -2547,7 +2926,6 @@
     }
 
     // ESTADO GLOBAL DE EXPANSIÓN DE SUBACTIVIDADES EN LA MATRIZ TÁCTICA
-    let actividadesExpandidasSet = new Set(DESGLOSE_MAESTRO_ACTIVIDADES.map(a => a.id));
 
     function conmutarTodasSubactividades(expandir) {
       if (expandir) {
@@ -2944,381 +3322,6 @@
     let actividadSeleccionadaId = null;
     let etapaSeleccionadaActividades = 'TODAS';
 
-    // 25 ACTIVIDADES MAESTRAS NORMALIZADAS (A-FOR-SERV-0104 v03)
-    const DESGLOSE_MAESTRO_ACTIVIDADES = [
-      // ETAPA 1: ANTES DEL INICIO DE CICLO (15 ACTIVIDADES)
-      {
-        id: "ACT-01",
-        tplId: "TPL-001",
-        orden: 1,
-        nombre: "1. Carpeta Matrícula",
-        area: "Gestión de Procesos",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-001-1", orden: 1, texto: "Reglamento interno del alumno", hora: "18:00", area: "Gestión de Procesos" },
-          { id: "TPL-001-2", orden: 2, texto: "Políticas de reembolso y/o devoluciones", hora: "18:00", area: "Gestión de Procesos" },
-          { id: "TPL-001-3", orden: 3, texto: "Términos y Condiciones", hora: "18:00", area: "Gestión de Procesos" },
-          { id: "TPL-001-4", orden: 4, texto: "Croquis de sede", hora: "18:00", area: "Gestión de Procesos" }
-        ]
-      },
-      {
-        id: "ACT-02",
-        tplId: "TPL-002",
-        orden: 2,
-        nombre: "2. Definir tutores",
-        area: "Director de Sede",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-002-1", orden: 1, texto: "Envío Formato de asignación de tutores a correos institucionales", hora: "18:00", area: "Director de Sede" }
-        ]
-      },
-      {
-        id: "ACT-03",
-        tplId: "TPL-003",
-        orden: 3,
-        nombre: "3. Carpetas Drive & Chats",
-        area: "Sistemas",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-003-1", orden: 1, texto: "Creación de carpetas en Drive", hora: "13:00", area: "Sistemas" },
-          { id: "TPL-003-2", orden: 2, texto: "Creación de Espacios de Google Chat para alumnos", hora: "13:00", area: "Sistemas" },
-          { id: "TPL-003-3", orden: 3, texto: "Creación de Comunidades para padres", hora: "13:00", area: "Sistemas" },
-          { id: "TPL-003-4", orden: 4, texto: "Agregar a los alumnos en los espacios de Google Chat", hora: "13:00", area: "Sistemas" }
-        ]
-      },
-      {
-        id: "ACT-04",
-        tplId: "TPL-004",
-        orden: 4,
-        nombre: "4. Tutores campaña",
-        area: "Ventas",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-004-1", orden: 1, texto: "Enviar correo con lista de tutores de apoyo al área de Ventas", hora: "13:00", area: "Ventas" }
-        ]
-      },
-      {
-        id: "ACT-05",
-        tplId: "TPL-005",
-        orden: 5,
-        nombre: "5. Actualizar Croquis",
-        area: "Director de Sede",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-005-1", orden: 1, texto: "Actualizar el croquis con la numeración de cada aula", hora: "18:00", area: "Director de Sede" },
-          { id: "TPL-005-2", orden: 2, texto: "Actualizar lista de salones (Nombre del tutor / Ciclo / Aula)", hora: "18:00", area: "Director de Sede" }
-        ]
-      },
-      {
-        id: "ACT-06",
-        tplId: "TPL-006",
-        orden: 6,
-        nombre: "6. Mural y Salones",
-        area: "Director de Sede",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-006-1", orden: 1, texto: "Colocar un mural del croquis en la puerta de la sede", hora: "18:00", area: "Director de Sede" },
-          { id: "TPL-006-2", orden: 2, texto: "Colocar en cada piso la lista correspondiente de salones", hora: "18:00", area: "Director de Sede" }
-        ]
-      },
-      {
-        id: "ACT-07",
-        tplId: "TPL-007",
-        orden: 7,
-        nombre: "7. Lista Tutores Intranet",
-        area: "Sistemas",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-007-1", orden: 1, texto: "Actualizar Lista de Tutores en Intranet según asignación", hora: "18:00", area: "Sistemas" }
-        ]
-      },
-      {
-        id: "ACT-08",
-        tplId: "TPL-008",
-        orden: 8,
-        nombre: "8. Dar acceso a tutores",
-        area: "Sistemas & Digitalización",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-008-1", orden: 1, texto: "Agregar rol tutor y asesor ventas para accesos a Drive", hora: "18:00", area: "Sistemas" },
-          { id: "TPL-008-2", orden: 2, texto: "Agregar a tutores a los grupos de Pases de Salida", hora: "18:00", area: "Sistemas" },
-          { id: "TPL-008-3", orden: 3, texto: "Dar acceso al Drive de materiales (Digitalización)", hora: "13:00", area: "Digitalización de contenido" }
-        ]
-      },
-      {
-        id: "ACT-09",
-        tplId: "TPL-009",
-        orden: 9,
-        nombre: "9. Carpetas y Formatos",
-        area: "Evaluación y Control",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-009-1", orden: 1, texto: "Actualizar carpetas de Ev. Desempeño según tutor", hora: "13:00", area: "Evaluación y Control" }
-        ]
-      },
-      {
-        id: "ACT-10",
-        tplId: "TPL-010",
-        orden: 10,
-        nombre: "10. Confirmar accesos",
-        area: "Director de Sede",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-010-1", orden: 1, texto: "Responder al correo de Asignación indicando verificación", hora: "18:00", area: "Director de Sede" }
-        ]
-      },
-      {
-        id: "ACT-11",
-        tplId: "TPL-011",
-        orden: 11,
-        nombre: "11. Envío de material",
-        area: "Producción",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-011-1", orden: 1, texto: "Enviar libros, boletines y guías de clase a los tutores el viernes previo al inicio de clases", hora: "18:00", area: "Producción" },
-          { id: "TPL-011-2", orden: 2, texto: "Enviar exámenes y fichas ópticas a los tutores el viernes previo al inicio de clases", hora: "18:00", area: "Producción" }
-        ]
-      },
-      {
-        id: "ACT-12",
-        tplId: "TPL-012",
-        orden: 12,
-        nombre: "12. Material a docentes",
-        area: "Tutores",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-012-1", orden: 1, texto: "Enviar al docente las guías de clase por WhatsApp", hora: "18:00", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-13",
-        tplId: "TPL-013",
-        orden: 13,
-        nombre: "13. Info al docente",
-        area: "Tutores",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-013-1", orden: 1, texto: "Enviar datos de aula, ciclo y enlace por WhatsApp", hora: "18:00", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-14",
-        tplId: "TPL-014",
-        orden: 14,
-        nombre: "14. Grupos de Chat",
-        area: "Tutores",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-014-1", orden: 1, texto: "Agendar y agregar a padres en las Comunidades de WhatsApp", hora: "18:00", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-15",
-        tplId: "TPL-015",
-        orden: 15,
-        nombre: "15. Bienvenida padres",
-        area: "Tutores",
-        etapa: "ANTES",
-        subactividades: [
-          { id: "TPL-015-1", orden: 1, texto: "Dar mensaje de bienvenida a padres y alumnos", hora: "09:00", area: "Tutores" },
-          { id: "TPL-015-2", orden: 2, texto: "Mensaje recordatorio para que los alumnos ingresen a los links ubicados en la descripción de los grupos correspondientes", hora: "09:00", area: "Tutores" }
-        ]
-      },
-
-      // ETAPA 2: DURANTE LA PRIMERA SEMANA (8 ACTIVIDADES)
-      {
-        id: "ACT-16",
-        tplId: "TPL-016",
-        orden: 16,
-        nombre: "16. Entrega del material al alumno y pasar asistencia",
-        area: "Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-016-1", orden: 1, texto: "Aula Virtual: Enviar un recordatorio a los alumnos indicando que el material está en el campus virtual y grupo de WhatsApp. Reenviar los libros digitales que se encuentran en las carpetas y pasar lista de asistencia por zoom (L - V 7:45 a. m.)", hora: "07:45", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-17",
-        tplId: "TPL-017",
-        orden: 17,
-        nombre: "17. Entrega del material al alumno y pasar asistencia",
-        area: "Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-017-1", orden: 1, texto: "Aula Presencial: Entregar material impreso al alumno (L - V 7:59 a. m.). Pasar lista de asistencia a las 09:00 a. m. (Con lista impresa)", hora: "07:59", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-18",
-        tplId: "TPL-018",
-        orden: 18,
-        nombre: "18. Orientación de padres y alumnos",
-        area: "Director de Sede y Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-018-1", orden: 1, texto: "Orientar el ingreso al aula a alumnos y/o padres:\n\n- Primera semana:\nLos tutores orientarán los 2 primeros días desde las 07:05 a. m. hasta las 8:00 a. m. (la cantidad de tutores será de acuerdo a la necesidad por sede)\n\nNota: Como mínimo debe haber 1 tutor asignados. Nunca debería quedar solo vigilancia en la entrada de los alumnos.\n\nNota: Director solo deberá supervisar.", hora: "07:05", area: "Director de Sede y Tutores" }
-        ]
-      },
-      {
-        id: "ACT-19",
-        tplId: "TPL-019",
-        orden: 19,
-        nombre: "19. Agregar alumnos a Grupos de Google Chat y a los padres a las comunidades de WhatsApp",
-        area: "Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-019-1", orden: 1, texto: "Actualizar los contactos todos los días a las 8:00 am - 8:30 am. Turno tarde: 4:30pm", hora: "08:00", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-20",
-        tplId: "TPL-020",
-        orden: 20,
-        nombre: "20. Dar charla de sistema de trabajo",
-        area: "Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-020-1", orden: 1, texto: "Sistema VONEX, Normas de convivencia, Study Time, Sistema de evaluación (durante la 1ra semana desde el martes a las 7:45 a.m.)", hora: "07:45", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-21",
-        tplId: "TPL-021",
-        orden: 21,
-        nombre: "21. Mostrar el video tutorial del campus",
-        area: "Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-021-1", orden: 1, texto: "Mostrar el video tutorial del campus el dia lunes en la salida (o cuando sea necesario)", hora: "13:00", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-22",
-        tplId: "TPL-022",
-        orden: 22,
-        nombre: "22. Entrevistas individuales para alumnos incorporados",
-        area: "Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-022-1", orden: 1, texto: "Llevar a cabo conversaciones individuales con los alumnos que no asistieron en los primeros dias o no asistieron a las charlas de inducción", hora: "09:00", area: "Tutores" }
-        ]
-      },
-      {
-        id: "ACT-23",
-        tplId: "TPL-023",
-        orden: 23,
-        nombre: "23. Realizar la evaluación diagnóstica",
-        area: "Tutores",
-        etapa: "DURANTE",
-        subactividades: [
-          { id: "TPL-023-1", orden: 1, texto: "Durante la segunda semana, se destinará un día exclusivamente para la evaluación de los estudiantes", hora: "09:00", area: "Tutores" }
-        ]
-      },
-
-      // ETAPA 3: DESPUÉS DEL INICIO (2 ACTIVIDADES)
-      {
-        id: "ACT-24",
-        tplId: "TPL-024",
-        orden: 24,
-        nombre: "24. Tutores que apoyan en campaña (Cierre de accesos)",
-        area: "Ventas",
-        etapa: "DESPUES",
-        subactividades: [
-          { id: "TPL-024-1", orden: 1, texto: "Enviar correo para quitar los accesos a los tutores de apoyo. Deberá enviar correo con la información de tutores para apoyo (DNI, Apellidos y Nombres). Dirigido a: helpdesk@hnc.pe, evelasquez@hnc.pe, tesoreria@hnc.pe, evaluacion@hnc.pe", hora: "12:00", area: "Ventas" }
-        ]
-      },
-      {
-        id: "ACT-25",
-        tplId: "TPL-025",
-        orden: 25,
-        nombre: "25. Reunión de padres",
-        area: "Tutores",
-        etapa: "DESPUES",
-        subactividades: [
-          { id: "TPL-025-1", orden: 1, texto: "Citar a una reunión de padres en quinta semana", hora: "20:30", area: "Tutores" }
-        ]
-      }
-    ];
-
-    /**
-     * Normaliza cadenas para comparaciones robustas e insensibles a mayúsculas y tildes
-     */
-    function normalizarTexto(txt) {
-      return (txt || '')
-        .toString()
-        .trim()
-        .toUpperCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    }
-
-    /**
-     * Comprueba si un rol asignado a una tarea coincide con el rol filtrado
-     */
-    function coincideRol(rolFiltro, rolItem) {
-      if (!rolFiltro || rolFiltro === 'TODOS') return true;
-      const f = normalizarTexto(rolFiltro);
-      const it = normalizarTexto(rolItem || '');
-      
-      if (f.includes('DIRECTOR') || f.includes('TUTOR')) {
-        return it.includes('DIRECTOR') || it.includes('TUTOR');
-      }
-      if (f.includes('DIGITALIZ')) {
-        return it.includes('DIGITALIZ');
-      }
-      if (f.includes('PROCES')) {
-        return it.includes('PROCES');
-      }
-      if (f.includes('SISTEMA')) {
-        return it.includes('SISTEMA');
-      }
-      if (f.includes('VENTA')) {
-        return it.includes('VENTA');
-      }
-      if (f.includes('EVALUA') || f.includes('CONTROL')) {
-        return it.includes('EVALUA') || it.includes('CONTROL');
-      }
-      if (f.includes('PRODUC')) {
-        return it.includes('PRODUC');
-      }
-      return it.includes(f) || f.includes(it);
-    }
-
-    /**
-     * Resuelve el estado real de una subactividad contra _BD_SEGUIMIENTO
-     */
-    function obtenerEstadoSubactividad(act, sub, codigoSede, idChecklist) {
-      const seg = MOCK_STATE.seguimientoReal || {};
-      const chkFiltro = (idChecklist && idChecklist !== 'TODOS') ? idChecklist : null;
-
-      // 1. Registro directo por ID de subactividad (ej. TPL-001-1)
-      const subKeys = [sub?.id, sub?.tplId].filter(Boolean);
-      for (const k of subKeys) {
-        if (seg[k] && seg[k][codigoSede]) {
-          const r = seg[k][codigoSede];
-          if (!chkFiltro || r.checklistId === chkFiltro || r.checklistId === 'CHK-ACTIVO') {
-            return r;
-          }
-        }
-      }
-
-      // 2. Registro heredado de la actividad padre (ej. TPL-001 o ACT-01)
-      const parentKeys = [act?.tplId, act?.id, `ACT-${String(act?.orden).padStart(2, '0')}`].filter(Boolean);
-      for (const k of parentKeys) {
-        if (seg[k] && seg[k][codigoSede]) {
-          const r = seg[k][codigoSede];
-          if (!chkFiltro || r.checklistId === chkFiltro || r.checklistId === 'CHK-ACTIVO') {
-            return r;
-          }
-        }
-      }
-
-      return { estado: 'PENDIENTE', evidencia: '', nota: '', fecha: '' };
-    }
-
-    /**
-     * Actualiza dinámicamente los chips de conteo por etapa según el rol filtrado
-     */
     function actualizarChipsEtapas(fArea) {
       const etapasKeys = ['TODAS', 'ANTES', 'DURANTE', 'DESPUES'];
       
