@@ -681,8 +681,29 @@
 
       </div>
 
-      <!-- SECCIÓN EN 2 COLUMNAS (TABLA SEDES A LA IZQUIERDA 6 cols + TABLA ETAPAS & PANEL DE SUBACTIVIDADES A LA DERECHA 6 cols) -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-start">
+      <!-- CONMUTADOR DE VISTAS DE MONITOREO: RESUMEN vs MATRIZ TÁCTICA -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-0.5">
+        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 border border-white/60 dark:border-slate-700">
+          <button id="btn-vista-resumen" onclick="conmutarVistaMonitoreo('resumen')" type="button" class="px-3 py-1 rounded-lg text-xs font-black transition-all bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-chart-column text-[11px]"></i>
+            <span>Resumen por Sede</span>
+          </button>
+          <button id="btn-vista-matriz" onclick="conmutarVistaMonitoreo('matriz')" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-blue-600 dark:text-slate-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-table-cells text-[11px]"></i>
+            <span>Matriz Táctica Sedes & Evidencias</span>
+            <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-500 font-semibold hidden md:flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Cumplida</span>
+          <span class="inline-flex items-center gap-1"><i class="fa-solid fa-camera text-blue-600 text-[10px]"></i> Con Evidencia (1 Clic)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Vencida</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span> No Aplica</span>
+        </div>
+      </div>
+
+      <!-- VISTA 1: RESUMEN 2 COLUMNAS (TABLA SEDES A LA IZQ + TABLA ETAPAS A LA DER) -->
+      <div id="monitoreo-vista-resumen" class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-start">
 
         <!-- COLUMNA IZQUIERDA (6 cols en XL): CUMPLIMIENTO POR SEDE -->
         <section class="glass-card p-3 sm:p-4 space-y-2.5 xl:col-span-6">
@@ -802,6 +823,54 @@
 
         </div>
 
+      </div>
+
+      <!-- VISTA 2: MATRIZ TÁCTICA CONSOLIDADA (SEDES x ACTIVIDADES CON VISOR RÁPIDO) -->
+      <div id="monitoreo-vista-matriz" class="hidden space-y-3">
+        <section class="glass-card p-3 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/50 dark:border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600/20 text-blue-600 flex items-center justify-center text-xs font-black">
+                <i class="fa-solid fa-table-cells"></i>
+              </span>
+              <div>
+                <h3 class="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
+                  Matriz Táctica Consolidada de Sedes y Evidencias Digitales
+                </h3>
+                <p class="text-[10.5px] text-slate-500 font-medium">
+                  Haga clic directo en cualquier icono <strong class="text-blue-600 font-black">📷</strong> para abrir inmediatamente la evidencia de esa sede sin filtros engorrosos.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 text-[10px]">
+              <span class="text-slate-400 font-bold" id="badge-contador-matriz">25 actividades • 8 sedes</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-white/60 dark:border-white/10 shadow-inner max-h-[580px] overflow-y-auto">
+            <table class="w-full text-left text-xs min-w-[920px]">
+              <thead class="bg-white/80 dark:bg-slate-800/90 sticky top-0 z-10 text-[10.5px] font-black uppercase text-slate-600 dark:text-slate-300 tracking-wider border-b border-white/60 dark:border-white/10 backdrop-blur-md">
+                <tr>
+                  <th class="py-2.5 px-3 w-10 text-center">N°</th>
+                  <th class="py-2.5 px-3">Actividad / Responsable</th>
+                  <th class="py-2.5 px-2 text-center w-20">Etapa</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">LCE</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">SJL</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">IND</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">HDM</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">SAN</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">COM</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">PTP</th>
+                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">VMT</th>
+                  <th class="py-2.5 px-2 text-center w-16">Avance</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-matriz-tactica-body" class="divide-y divide-white/40 dark:divide-white/10 font-medium">
+                <!-- Render dinámico fila por fila -->
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
 
     </div>
@@ -1290,6 +1359,65 @@
   </main>
 
   <!-- ==========================================
+       MODAL LIGHTBOX: VISOR RÁPIDO DE EVIDENCIA (DIRECTOR ZONAL & PROCESOS)
+       Permite inspeccionar la imagen/documento de cualquier sede (ej. LCE)
+       con 1 solo clic y sin aplicar filtros.
+       ========================================== -->
+  <div id="modal-preview-evidencia" style="z-index: 10000;" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target === this) cerrarVisorEvidencia()">
+    <div class="glass-card max-w-3xl w-full p-4 sm:p-5 space-y-3.5 bg-white/95 dark:bg-slate-900/95 border border-white/60 dark:border-slate-700 shadow-2xl rounded-2xl animate-fadeIn">
+      <!-- HEADER VISOR -->
+      <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/80 dark:border-slate-700">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm shadow-sm">
+            <i class="fa-solid fa-camera text-base"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 border border-blue-200 dark:border-blue-700" id="visor-evi-sede-badge">
+                SEDE LCE
+              </span>
+              <span class="text-[10.5px] font-semibold text-slate-500" id="visor-evi-fecha">
+                --/--/----
+              </span>
+            </div>
+            <h3 id="visor-evi-titulo" class="text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate max-w-md sm:max-w-xl">
+              Evidencia de Actividad
+            </h3>
+          </div>
+        </div>
+        <button onclick="cerrarVisorEvidencia()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center text-lg font-bold transition-all" title="Cerrar (Esc)">&times;</button>
+      </div>
+
+      <!-- ÁREA DE VISUALIZACIÓN RÁPIDA -->
+      <div class="rounded-xl overflow-hidden bg-slate-950 min-h-[300px] max-h-[62vh] flex items-center justify-center relative border border-slate-800 shadow-inner" id="visor-evi-container">
+        <div id="visor-evi-placeholder" class="text-center p-6 text-slate-400">
+          <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-blue-500"></i>
+          <p class="text-xs font-semibold">Cargando vista previa de la evidencia...</p>
+        </div>
+        <img id="visor-evi-img" src="" alt="Evidencia en vivo" class="max-w-full max-h-[60vh] object-contain rounded-lg hidden transition-opacity duration-300">
+        <iframe id="visor-evi-iframe" src="" class="w-full h-[58vh] border-0 hidden"></iframe>
+      </div>
+
+      <!-- FOOTER VISOR -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-700">
+        <div class="text-[11px] text-slate-500 font-medium truncate max-w-xs sm:max-w-md flex items-center gap-1.5">
+          <i class="fa-solid fa-user-check text-emerald-500 text-xs"></i>
+          <span id="visor-evi-responsable">Registrado por: Responsable</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="visor-evi-link-drive" href="#" target="_blank" class="glass-pill !py-1.5 !px-3.5 !text-xs font-black text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm flex items-center gap-1.5" title="Abrir archivo original en Google Drive">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            <span>Abrir en Google Drive</span>
+          </a>
+          <button onclick="cerrarVisorEvidencia()" type="button" class="glass-pill !py-1.5 !px-3.5 !text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
        MODAL: CIERRE DE CHECKLIST
        ========================================== -->
   <div id="modal-cierre" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -1537,6 +1665,7 @@
         renderTablaEtapasMonitoreo();
         renderRadarActividadesHoy();
         renderActividadesArosProgreso();
+        renderMatrizTacticaMonitoreo();
       }
       if (tabId === 'reportes') {
         const etapa = document.getElementById('select-etapa-cierre') ? document.getElementById('select-etapa-cierre').value : 'ANTES';
@@ -1868,6 +1997,7 @@
           horaLimite: horaCalculada,
           requiereEvidencia: (t.requiereEvidencia !== undefined) ? !!t.requiereEvidencia : !!t.evidenciaReq,
           noAplica: false,
+          sedesNoAplica: ['TODAS'],
           motivoNoAplica: ''
         };
       });
@@ -1984,63 +2114,113 @@
               </div>
             </div>
 
-            <!-- TOGGLES: EVIDENCIA & NO APLICA -->
+            <!-- TOGGLES DIRECTOR ZONAL: EVIDENCIA (OBLIGATORIA/OPCIONAL) & NO APLICA -->
             <div class="flex items-center gap-2">
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-bold cursor-pointer transition-all shadow-2xs ${
+              <!-- TOGGLE EVIDENCIA OBLIGATORIA / OPCIONAL -->
+              <button type="button" onclick="toggleEvidenciaModal(${i})" id="btn-evidencia-${i}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-black cursor-pointer transition-all shadow-2xs ${
                 t.requiereEvidencia 
-                  ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300' 
-                  : 'bg-white text-slate-500 border-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400'
-              }" id="lbl-evidencia-${i}">
-                <input type="checkbox" ${t.requiereEvidencia ? 'checked' : ''} onchange="toggleEvidenciaModal(${i}, this.checked)" class="rounded text-blue-600 focus:ring-0">
-                <span>Evidencia</span>
-              </label>
+                  ? 'bg-blue-600 text-white border-blue-700 shadow-xs' 
+                  : 'bg-white text-slate-500 border-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400 hover:bg-slate-50'
+              }" title="Haga clic para alternar entre Evidencia Obligatoria y Opcional">
+                <i class="fa-solid ${t.requiereEvidencia ? 'fa-paperclip text-white' : 'fa-circle-xmark text-slate-400'} text-[10px]"></i>
+                <span>Evidencia: ${t.requiereEvidencia ? 'Obligatoria' : 'Opcional'}</span>
+              </button>
 
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-black cursor-pointer transition-all shadow-2xs ${
+              <!-- TOGGLE NO APLICA -->
+              <button type="button" onclick="toggleNoAplicaModal(${i})" id="btn-noaplica-${i}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-black cursor-pointer transition-all shadow-2xs ${
                 t.noAplica 
                   ? 'bg-rose-600 text-white border-rose-700 shadow-xs' 
                   : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300 hover:bg-rose-100'
-              }" id="lbl-noaplica-${i}">
-                <input type="checkbox" ${t.noAplica ? 'checked' : ''} onchange="toggleNoAplicaModal(${i}, this.checked)" class="rounded text-rose-600 focus:ring-0">
+              }">
+                <i class="fa-solid fa-ban text-[10px]"></i>
                 <span>No Aplica</span>
-              </label>
+              </button>
             </div>
           </div>
 
-          <!-- INPUT DE MOTIVO ELEGANTE SI MARCA NO APLICA -->
-          <div id="motivo-noaplica-box-${i}" class="${t.noAplica ? '' : 'hidden'} pt-0.5">
-            <input type="text" placeholder="Escriba el motivo breve por el que esta actividad no aplica..." value="${t.motivoNoAplica || ''}" oninput="tareasEnEdicionModal[${i}].motivoNoAplica = this.value" class="w-full text-xs font-semibold py-1.5 px-3 rounded-xl border border-rose-300 bg-rose-50/70 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 outline-none shadow-inner">
+          <!-- PANEL NO APLICA CON SELECTOR GRANULAR POR SEDES Y MOTIVO -->
+          <div id="motivo-noaplica-box-${i}" class="${t.noAplica ? '' : 'hidden'} p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="text-[10.5px] font-extrabold uppercase text-rose-900 dark:text-rose-200 tracking-wider flex items-center gap-1">
+                <i class="fa-solid fa-building-circle-xmark text-rose-600"></i>
+                <span>¿A qué sedes NO aplica esta actividad?</span>
+              </span>
+              <button type="button" onclick="toggleTodasSedesNoAplica(${i})" class="text-[10px] font-black px-2 py-0.5 rounded-md transition-all ${
+                (t.sedesNoAplica && (t.sedesNoAplica.includes('TODAS') || t.sedesNoAplica.length === 8))
+                  ? 'bg-rose-600 text-white shadow-2xs'
+                  : 'bg-white text-rose-700 border border-rose-300 hover:bg-rose-100 dark:bg-slate-800 dark:text-rose-300'
+              }">
+                ${(t.sedesNoAplica && (t.sedesNoAplica.includes('TODAS') || t.sedesNoAplica.length === 8)) ? '✓ Todas las Sedes' : 'Seleccionar Todas'}
+              </button>
+            </div>
+
+            <!-- CHIPS DE SEDES ESPECÍFICAS -->
+            <div class="flex flex-wrap items-center gap-1">
+              ${['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'].map(sCod => {
+                const sel = (t.sedesNoAplica && (t.sedesNoAplica.includes('TODAS') || t.sedesNoAplica.includes(sCod)));
+                return `
+                  <button type="button" onclick="toggleSedeIndividualNoAplica(${i}, '${sCod}')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-black transition-all ${
+                    sel 
+                      ? 'bg-rose-600 text-white shadow-2xs border border-rose-700' 
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                  }">
+                    ${sCod}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <input type="text" placeholder="Indique el motivo por el cual no aplica a las sedes seleccionadas..." value="${t.motivoNoAplica || ''}" oninput="tareasEnEdicionModal[${i}].motivoNoAplica = this.value" class="w-full text-xs font-semibold py-1.5 px-3 rounded-lg border border-rose-300 bg-white dark:bg-slate-900 text-rose-900 dark:text-rose-100 outline-none shadow-xs">
           </div>
         `;
         cont.appendChild(fila);
       });
     }
 
-    function toggleEvidenciaModal(idx, checked) {
-      tareasEnEdicionModal[idx].requiereEvidencia = checked;
-      const lbl = document.getElementById(`lbl-evidencia-${idx}`);
-      if (!lbl) return;
-      if (checked) {
-        lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-bold cursor-pointer transition-all shadow-2xs bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300';
-      } else {
-        lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-bold cursor-pointer transition-all shadow-2xs bg-white text-slate-500 border-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400';
-      }
+    const LISTA_SEDES_OFICIAL = ['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'];
+
+    function toggleEvidenciaModal(idx) {
+      tareasEnEdicionModal[idx].requiereEvidencia = !tareasEnEdicionModal[idx].requiereEvidencia;
+      renderizarListaTareasModal();
     }
 
-    function toggleNoAplicaModal(idx, checked) {
-      tareasEnEdicionModal[idx].noAplica = checked;
-      const card = document.getElementById(`def-task-card-${idx}`);
-      const lbl = document.getElementById(`lbl-noaplica-${idx}`);
-      const box = document.getElementById(`motivo-noaplica-box-${idx}`);
-
-      if (checked) {
-        card.classList.add('border-rose-300', 'bg-rose-50/50', 'dark:border-rose-900/60', 'dark:bg-rose-950/25');
-        lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-black cursor-pointer bg-rose-600 text-white border-rose-700 shadow-xs';
-        box.classList.remove('hidden');
-      } else {
-        card.classList.remove('border-rose-300', 'bg-rose-50/50', 'dark:border-rose-900/60', 'dark:bg-rose-950/25');
-        lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-black cursor-pointer bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300 hover:bg-rose-100';
-        box.classList.add('hidden');
+    function toggleNoAplicaModal(idx) {
+      tareasEnEdicionModal[idx].noAplica = !tareasEnEdicionModal[idx].noAplica;
+      if (tareasEnEdicionModal[idx].noAplica && (!tareasEnEdicionModal[idx].sedesNoAplica || tareasEnEdicionModal[idx].sedesNoAplica.length === 0)) {
+        tareasEnEdicionModal[idx].sedesNoAplica = ['TODAS'];
       }
+      renderizarListaTareasModal();
+    }
+
+    function toggleTodasSedesNoAplica(idx) {
+      const t = tareasEnEdicionModal[idx];
+      t.sedesNoAplica = t.sedesNoAplica || [];
+      const esTodas = t.sedesNoAplica.includes('TODAS') || t.sedesNoAplica.length === LISTA_SEDES_OFICIAL.length;
+      if (esTodas) {
+        t.sedesNoAplica = [];
+      } else {
+        t.sedesNoAplica = ['TODAS'];
+      }
+      renderizarListaTareasModal();
+    }
+
+    function toggleSedeIndividualNoAplica(idx, codSede) {
+      const t = tareasEnEdicionModal[idx];
+      t.sedesNoAplica = t.sedesNoAplica || [];
+      if (t.sedesNoAplica.includes('TODAS')) {
+        t.sedesNoAplica = LISTA_SEDES_OFICIAL.filter(s => s !== codSede);
+      } else {
+        const sIdx = t.sedesNoAplica.indexOf(codSede);
+        if (sIdx >= 0) {
+          t.sedesNoAplica.splice(sIdx, 1);
+        } else {
+          t.sedesNoAplica.push(codSede);
+          if (t.sedesNoAplica.length === LISTA_SEDES_OFICIAL.length) {
+            t.sedesNoAplica = ['TODAS'];
+          }
+        }
+      }
+      renderizarListaTareasModal();
     }
 
     function cerrarModalDefinirFecha() {
@@ -2449,6 +2629,7 @@
       renderTablaSedesMonitoreo(sedesResultado);
       renderTablaEtapasMonitoreo(etapasResultado);
       renderActividadesArosProgreso();
+      renderMatrizTacticaMonitoreo();
       if (actividadSeleccionadaId) {
         mostrarDesgloseActividad(actividadSeleccionadaId);
       }
@@ -2476,6 +2657,246 @@
       filtrarMonitoreo();
       showToast('Filtros restablecidos');
     }
+
+    // CONMUTADOR ENTRE VISTA RESUMEN Y MATRIZ TÁCTICA DE MONITOREO
+    function conmutarVistaMonitoreo(vista) {
+      const vResumen = document.getElementById('monitoreo-vista-resumen');
+      const vMatriz = document.getElementById('monitoreo-vista-matriz');
+      const btnResumen = document.getElementById('btn-vista-resumen');
+      const btnMatriz = document.getElementById('btn-vista-matriz');
+
+      if (vista === 'matriz') {
+        if (vResumen) vResumen.classList.add('hidden');
+        if (vMatriz) vMatriz.classList.remove('hidden');
+        if (btnMatriz) {
+          btnMatriz.className = 'px-3 py-1 rounded-lg text-xs font-black transition-all bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-white flex items-center gap-1.5';
+        }
+        if (btnResumen) {
+          btnResumen.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-blue-600 dark:text-slate-400 flex items-center gap-1.5';
+        }
+        renderMatrizTacticaMonitoreo();
+      } else {
+        if (vMatriz) vMatriz.classList.add('hidden');
+        if (vResumen) vResumen.classList.remove('hidden');
+        if (btnResumen) {
+          btnResumen.className = 'px-3 py-1 rounded-lg text-xs font-black transition-all bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-white flex items-center gap-1.5';
+        }
+        if (btnMatriz) {
+          btnMatriz.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-blue-600 dark:text-slate-400 flex items-center gap-1.5';
+        }
+      }
+    }
+
+    // RENDER DE MATRIZ TÁCTICA CONSOLIDADA (SEDES x ACTIVIDADES CON ACCESO DIRECTO A EVIDENCIAS 📷)
+    function renderMatrizTacticaMonitoreo() {
+      const tbody = document.getElementById('tabla-matriz-tactica-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const fChk = document.getElementById('filtro-mon-checklist')?.value || 'TODOS';
+      const fArea = document.getElementById('filtro-mon-area')?.value || 'TODOS';
+      const fEtapa = document.getElementById('filtro-mon-etapa')?.value || 'TODAS';
+      const fSede = document.getElementById('filtro-mon-sede')?.value || 'TODAS';
+
+      const sedesLista = (fSede !== 'TODAS') 
+        ? [fSede] 
+        : ['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'];
+
+      let actividades = DESGLOSE_MAESTRO_ACTIVIDADES;
+      if (fEtapa !== 'TODAS') {
+        actividades = actividades.filter(a => a.etapa === fEtapa);
+      }
+      if (fArea !== 'TODOS') {
+        actividades = actividades.filter(act => {
+          return act.subactividades.some(sub => coincideRol(fArea, sub.area || act.area));
+        });
+      }
+
+      const badgeContador = document.getElementById('badge-contador-matriz');
+      if (badgeContador) {
+        badgeContador.textContent = `${actividades.length} actividades • ${sedesLista.length} sedes`;
+      }
+
+      if (actividades.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-slate-400 text-xs">No hay actividades que coincidan con los filtros.</td></tr>`;
+        return;
+      }
+
+      actividades.forEach((act, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all border-b border-white/40 dark:border-white/10';
+
+        const num = act.orden || (idx + 1);
+        const etapaNombre = (act.etapa === 'ANTES') ? 'Antes' : ((act.etapa === 'DURANTE') ? 'Durante' : 'Después');
+        const etapaBadge = (act.etapa === 'ANTES') 
+          ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' 
+          : ((act.etapa === 'DURANTE') 
+            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' 
+            : 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300');
+
+        let totalCumplidas = 0;
+        let totalAplicables = 0;
+
+        // Render de celdas para cada una de las 8 sedes
+        const celdasSedesHtml = ['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'].map(sCod => {
+          const reg = obtenerEstadoSubactividad(act, null, sCod, fChk);
+          const st = reg.estado || 'PENDIENTE';
+          const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
+
+          if (st === 'COMPLETADA') {
+            totalCumplidas++;
+            totalAplicables++;
+            if (hasEvi) {
+              return `
+                <td class="py-2 px-1 text-center">
+                  <button type="button" onclick="abrirVisorEvidencia('${act.id}', '${sCod}', '${encodeURIComponent(reg.evidencia)}', '${encodeURIComponent(act.nombre)}', '${encodeURIComponent(reg.usuario || act.responsable)}', '${reg.fecha || ''}')" class="mx-auto px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/60 dark:hover:bg-emerald-800 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600 text-[10px] font-black flex items-center justify-center gap-1 shadow-2xs hover:scale-105 transition-all cursor-pointer" title="Ver evidencia de ${sCod} (clic directo)">
+                    <i class="fa-solid fa-camera text-blue-600 text-[9px]"></i>
+                    <span>✓</span>
+                  </button>
+                </td>
+              `;
+            } else {
+              return `
+                <td class="py-2 px-1 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 text-[10px] font-black" title="Completada sin foto">✓</span>
+                </td>
+              `;
+            }
+          } else if (st === 'NO APLICA') {
+            return `
+              <td class="py-2 px-1 text-center">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" title="${reg.nota || 'No aplica'}">N/A</span>
+              </td>
+            `;
+          } else if (st === 'VENCIDA') {
+            totalAplicables++;
+            return `
+              <td class="py-2 px-1 text-center">
+                <span class="inline-block px-1.5 py-0.5 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-300 text-[10px] font-black animate-pulse" title="Vencida">🚨</span>
+              </td>
+            `;
+          } else {
+            totalAplicables++;
+            return `
+              <td class="py-2 px-1 text-center">
+                <span class="inline-block px-1 text-[10px] text-slate-400">⏳</span>
+              </td>
+            `;
+          }
+        }).join('');
+
+        const pctFila = totalAplicables > 0 ? Math.round((totalCumplidas / totalAplicables) * 100) : 0;
+
+        tr.innerHTML = `
+          <td class="py-2 px-3 text-center font-bold text-slate-400 text-[11px]">${num}</td>
+          <td class="py-2 px-3 min-w-[200px] max-w-[280px]">
+            <div class="font-bold text-xs text-slate-800 dark:text-slate-100 truncate" title="${act.nombre}">
+              ${act.nombre}
+            </div>
+            <div class="text-[10px] text-slate-500 font-medium flex items-center gap-1">
+              <i class="fa-solid fa-user-tie text-[9px] text-blue-500"></i>
+              <span>${act.responsable}</span>
+            </div>
+          </td>
+          <td class="py-2 px-2 text-center">
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase ${etapaBadge}">
+              ${etapaNombre}
+            </span>
+          </td>
+          ${celdasSedesHtml}
+          <td class="py-2 px-2 text-center font-black text-xs ${pctFila === 100 ? 'text-emerald-600' : 'text-slate-700 dark:text-slate-200'}">
+            ${pctFila}%
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // VISOR RÁPIDO DE EVIDENCIA EN MODAL FLOTANTE (ONE-CLICK PREVIEW)
+    function abrirVisorEvidencia(actId, sCod, evidenciaUrl, nombreAct, resp, fecha) {
+      const urlDecodificada = decodeURIComponent(evidenciaUrl || '');
+      const tituloDecodificado = decodeURIComponent(nombreAct || 'Evidencia de Actividad');
+      const respDecodificado = decodeURIComponent(resp || 'Responsable asignado');
+
+      const modal = document.getElementById('modal-preview-evidencia');
+      if (!modal) return;
+
+      document.getElementById('visor-evi-titulo').textContent = tituloDecodificado;
+      document.getElementById('visor-evi-sede-badge').textContent = `SEDE ${sCod}`;
+      document.getElementById('visor-evi-responsable').textContent = `Registrado por: ${respDecodificado}`;
+      document.getElementById('visor-evi-fecha').textContent = fecha ? `Fecha: ${fecha}` : 'Registro confirmado';
+
+      const linkDrive = document.getElementById('visor-evi-link-drive');
+      linkDrive.href = urlDecodificada || '#';
+
+      const imgEl = document.getElementById('visor-evi-img');
+      const iframeEl = document.getElementById('visor-evi-iframe');
+      const phEl = document.getElementById('visor-evi-placeholder');
+
+      imgEl.classList.add('hidden');
+      iframeEl.classList.add('hidden');
+      phEl.classList.remove('hidden');
+
+      // Extraer ID de archivo de Google Drive
+      let fileId = '';
+      const matchD = urlDecodificada.match(/\/d\/([-\w]{25,})/);
+      if (matchD) {
+        fileId = matchD[1];
+      } else {
+        const matchId = urlDecodificada.match(/id=([-\w]{25,})/);
+        if (matchId) fileId = matchId[1];
+      }
+
+      if (fileId) {
+        // Thumbnail de alta resolución de Google Drive (renderiza imágenes al instante)
+        const thumbUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`;
+        imgEl.src = thumbUrl;
+        imgEl.onload = function() {
+          phEl.classList.add('hidden');
+          imgEl.classList.remove('hidden');
+        };
+        imgEl.onerror = function() {
+          // Si no es imagen o falla, cargar visor preview iframe de Drive
+          phEl.classList.add('hidden');
+          iframeEl.src = `https://drive.google.com/file/d/${fileId}/preview`;
+          iframeEl.classList.remove('hidden');
+        };
+      } else if (urlDecodificada.match(/\.(jpeg|jpg|gif|png|webp)($|\?)/i)) {
+        imgEl.src = urlDecodificada;
+        imgEl.onload = function() {
+          phEl.classList.add('hidden');
+          imgEl.classList.remove('hidden');
+        };
+        imgEl.onerror = function() {
+          phEl.innerHTML = `<p class="text-xs text-rose-400">No se pudo cargar la vista previa directa.</p>`;
+        };
+      } else if (urlDecodificada) {
+        phEl.classList.add('hidden');
+        iframeEl.src = urlDecodificada;
+        iframeEl.classList.remove('hidden');
+      } else {
+        phEl.innerHTML = `<p class="text-xs text-slate-400">No hay enlace de evidencia registrado.</p>`;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function cerrarVisorEvidencia() {
+      const modal = document.getElementById('modal-preview-evidencia');
+      if (modal) modal.classList.add('hidden');
+      const imgEl = document.getElementById('visor-evi-img');
+      if (imgEl) imgEl.src = '';
+      const iframeEl = document.getElementById('visor-evi-iframe');
+      if (iframeEl) iframeEl.src = '';
+    }
+
+    // Cerrar visor con la tecla Esc
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        cerrarVisorEvidencia();
+      }
+    });
 
     // ========================================================
     // ACTIVIDADES Y SUBACTIVIDADES CON AROS DE PROGRESO (CIRCULAR RING)
@@ -3116,7 +3537,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            ${ultimaEvidencia ? `<a href="${ultimaEvidencia}" target="_blank" class="text-[10px] font-bold text-blue-600 hover:underline flex items-center gap-0.5"><i class="fa-solid fa-link text-[9px]"></i> Evidencia</a>` : ''}
+            ${ultimaEvidencia ? `<button type="button" onclick="abrirVisorEvidencia('${act.id}', '${fSede}', '${encodeURIComponent(ultimaEvidencia)}', '${encodeURIComponent(sub.texto || act.nombre)}', '${encodeURIComponent(act.responsable || '')}', '')" class="text-[10px] font-black text-blue-600 hover:text-blue-800 bg-blue-50 dark:bg-blue-900/40 px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-700 flex items-center gap-1 hover:scale-105 transition-all shadow-2xs cursor-pointer" title="Ver foto de evidencia al instante"><i class="fa-solid fa-camera text-[9px]"></i> Ver Foto</button>` : ''}
             <span class="text-[10px] font-bold text-slate-400">⏰ ${sub.hora}</span>
             <span class="px-1.5 py-0.2 rounded text-[9px] font-black uppercase ${estadoBadgeClass}">
               ${estadoTexto}

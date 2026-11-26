@@ -982,19 +982,25 @@ function apiGuardarConfiguracionTareas(idChecklist, tareasModificadas) {
     const ahora = new Date();
     tareasModificadas.forEach(t => {
       if (t.noAplica) {
-        // Registrar en _BD_SEGUIMIENTO como NO APLICA con la justificación
-        sheetSeg.appendRow([
-          `REG-DEF-${Date.now()}-${t.id}`,
-          idChecklist,
-          t.universidad || "UNMSM",
-          t.id,
-          t.codigoSede || "TODAS",
-          "NO APLICA",
-          ahora,
-          usuario.email,
-          "",
-          t.motivoNoAplica || "Desactivada por Dirección Zonal"
-        ]);
+        // Registrar en _BD_SEGUIMIENTO como NO APLICA con la justificación y sedes específicas
+        let sedesDestino = ["TODAS"];
+        if (Array.isArray(t.sedesNoAplica) && t.sedesNoAplica.length > 0) {
+          sedesDestino = t.sedesNoAplica.includes("TODAS") ? ["TODAS"] : t.sedesNoAplica;
+        }
+        sedesDestino.forEach(codSede => {
+          sheetSeg.appendRow([
+            `REG-DEF-${Date.now()}-${t.id || t.orden || '0'}-${codSede}`,
+            idChecklist,
+            t.universidad || "UNMSM",
+            t.id,
+            codSede,
+            "NO APLICA",
+            ahora,
+            usuario.email,
+            "",
+            t.motivoNoAplica || "Desactivada por Dirección Zonal"
+          ]);
+        });
       }
     });
   }
@@ -1074,18 +1080,24 @@ function apiConfirmarFechasYNotificar(idChecklist, tareasModificadas, checklistI
     const ahora = new Date();
     tareasModificadas.forEach(t => {
       if (t.noAplica) {
-        sheetSeg.appendRow([
-          `REG-DEF-${Date.now()}-${t.id || t.orden || '0'}`,
-          idChecklist,
-          t.universidad || (checklistInfo && checklistInfo.universidad) || "UNMSM",
-          t.id || `TPL-${String(t.orden).padStart(3, "0")}`,
-          t.codigoSede || "TODAS",
-          "NO APLICA",
-          ahora,
-          usuario.email,
-          "",
-          t.motivoNoAplica || "Desactivada por Dirección Zonal / Procesos"
-        ]);
+        let sedesDestino = ["TODAS"];
+        if (Array.isArray(t.sedesNoAplica) && t.sedesNoAplica.length > 0) {
+          sedesDestino = t.sedesNoAplica.includes("TODAS") ? ["TODAS"] : t.sedesNoAplica;
+        }
+        sedesDestino.forEach(codSede => {
+          sheetSeg.appendRow([
+            `REG-DEF-${Date.now()}-${t.id || t.orden || '0'}-${codSede}`,
+            idChecklist,
+            t.universidad || (checklistInfo && checklistInfo.universidad) || "UNMSM",
+            t.id || `TPL-${String(t.orden).padStart(3, "0")}`,
+            codSede,
+            "NO APLICA",
+            ahora,
+            usuario.email,
+            "",
+            t.motivoNoAplica || "Desactivada por Dirección Zonal / Procesos"
+          ]);
+        });
       }
     });
   }
