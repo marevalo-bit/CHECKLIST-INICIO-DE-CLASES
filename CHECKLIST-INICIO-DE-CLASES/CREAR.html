@@ -710,39 +710,117 @@
             </div>
           </div>
 
-          <!-- BOTONES DE EXPANSIÓN GLOBAL Y LEYENDA TÁCTICA -->
+          <!-- BOTÓN COLAPSAR TODO Y LEYENDA TÁCTICA INTERACTIVA CON FILTROS -->
           <div class="flex flex-wrap items-center gap-2.5">
             
-            <div class="flex items-center gap-1 bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
-              <button type="button" onclick="conmutarTodasSubactividades(true)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 hover:text-blue-600 shadow-2xs transition-all flex items-center gap-1.5" title="Mostrar todas las subactividades">
-                <i class="fa-solid fa-angles-down text-[10px] text-blue-500"></i>
-                <span>Expandir Todo</span>
-              </button>
-              <button type="button" onclick="conmutarTodasSubactividades(false)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 hover:text-blue-600 shadow-2xs transition-all flex items-center gap-1.5" title="Ocultar subactividades y ver solo actividades">
-                <i class="fa-solid fa-angles-up text-[10px] text-slate-400"></i>
+            <!-- Botón único de Colapsar Todo -->
+            <div>
+              <button type="button" onclick="conmutarTodasSubactividades(false)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-blue-600 border border-slate-300 dark:border-slate-600 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer" title="Colapsar todas las actividades desplegadas">
+                <i class="fa-solid fa-angles-up text-blue-600 dark:text-blue-400 text-[10px]"></i>
                 <span>Colapsar Todo</span>
               </button>
             </div>
 
-            <!-- LEYENDA ELEGANTE DE ESTADOS CON ALTO CONTRASTE -->
-            <div class="hidden xl:flex items-center gap-2 text-[10.5px] font-bold">
-              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-200 border border-emerald-300 flex items-center gap-1 shadow-2xs">
-                <i class="fa-solid fa-camera text-blue-600 text-[10px]"></i> Con Foto (Clic)
+            <!-- LEYENDA ELEGANTE DE ESTADOS QUE FUNCIONA TAMBIÉN COMO BOTONES DE FILTRO RÁPIDO -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold" id="contenedor-leyenda-filtros">
+              <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-extrabold mr-0.5 hidden xl:inline">
+                <i class="fa-solid fa-filter text-[10px] text-blue-500 mr-0.5"></i> Leyenda / Filtro:
               </span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 flex items-center gap-1">
-                ✓ Hecha
-              </span>
-              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-200 border border-rose-300 flex items-center gap-1">
-                🚨 Vencida
-              </span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-300 flex items-center gap-1">
-                🔒 No Aplica
-              </span>
-              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200 border border-amber-200 flex items-center gap-1">
-                ⏳ Pendiente
-              </span>
+              <button type="button" id="btn-filtro-matriz-TODOS" onclick="filtrarMatrizPorEstado('TODOS')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 text-[11px] font-bold bg-blue-600 text-white border-blue-600 shadow-xs cursor-pointer" title="Ver todas las actividades">
+                <span>Todos</span>
+              </button>
+              <button type="button" id="btn-filtro-matriz-FOTO" onclick="filtrarMatrizPorEstado('FOTO')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 shadow-2xs cursor-pointer" title="Filtrar actividades con foto o evidencia adjunta">
+                <i class="fa-solid fa-camera text-blue-600 text-[10px]"></i>
+                <span>Con Foto (Clic)</span>
+                <span id="badge-cnt-foto" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 font-extrabold ml-0.5">0</span>
+              </button>
+              <button type="button" id="btn-filtro-matriz-HECHA" onclick="filtrarMatrizPorEstado('HECHA')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-600 shadow-2xs cursor-pointer" title="Filtrar actividades cumplidas">
+                <span class="text-emerald-600 font-black">✓</span>
+                <span>Hecha</span>
+                <span id="badge-cnt-hecha" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 font-extrabold ml-0.5">0</span>
+              </button>
+              <button type="button" id="btn-filtro-matriz-VENCIDA" onclick="filtrarMatrizPorEstado('VENCIDA')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-rose-400 hover:text-rose-600 shadow-2xs cursor-pointer" title="Filtrar actividades vencidas">
+                <span>🚨</span>
+                <span>Vencida</span>
+                <span id="badge-cnt-vencida" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200 font-extrabold ml-0.5">0</span>
+              </button>
+              <button type="button" id="btn-filtro-matriz-NOAPLICA" onclick="filtrarMatrizPorEstado('NOAPLICA')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400 shadow-2xs cursor-pointer" title="Filtrar actividades que no aplican">
+                <span>🔒</span>
+                <span>No Aplica</span>
+                <span id="badge-cnt-noaplica" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-extrabold ml-0.5">0</span>
+              </button>
+              <button type="button" id="btn-filtro-matriz-PENDIENTE" onclick="filtrarMatrizPorEstado('PENDIENTE')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:text-amber-600 shadow-2xs cursor-pointer" title="Filtrar actividades pendientes en plazo">
+                <span>⏳</span>
+                <span>Pendiente</span>
+                <span id="badge-cnt-pendiente" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 font-extrabold ml-0.5">0</span>
+              </button>
             </div>
 
+          </div>
+
+        </div>
+
+        <!-- RESUMEN INTEGRADO DE AVANCE POR ETAPAS (CANTIDAD Y %) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3" id="matriz-etapas-cards-container">
+          
+          <!-- Etapa 1: Antes -->
+          <div onclick="filtrarMatrizPorEtapaDirecta('ANTES')" class="glass-card p-3 rounded-xl border border-blue-200/90 dark:border-blue-900/50 bg-blue-50/50 dark:bg-blue-950/20 hover:border-blue-500 hover:shadow-xs cursor-pointer transition-all flex flex-col justify-between" title="Clic para filtrar actividades de Antes del Inicio">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-black shadow-xs">1</span>
+                <div>
+                  <h4 class="text-xs font-black text-slate-900 dark:text-slate-100 tracking-tight">ANTES DEL INICIO</h4>
+                  <span class="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold" id="matriz-etapa-antes-desc">15 actividades maestras</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-black text-blue-700 dark:text-blue-300 leading-tight" id="matriz-etapa-antes-pct">0%</div>
+                <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300" id="matriz-etapa-antes-cant">0 / 0 hechas</div>
+              </div>
+            </div>
+            <div class="w-full bg-slate-200/80 dark:bg-slate-700/80 h-2 rounded-full overflow-hidden mt-2.5">
+              <div id="matriz-etapa-antes-bar" class="bg-blue-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Etapa 2: Durante -->
+          <div onclick="filtrarMatrizPorEtapaDirecta('DURANTE')" class="glass-card p-3 rounded-xl border border-emerald-200/90 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 hover:border-emerald-500 hover:shadow-xs cursor-pointer transition-all flex flex-col justify-between" title="Clic para filtrar actividades de Durante la 1ra Semana">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-black shadow-xs">2</span>
+                <div>
+                  <h4 class="text-xs font-black text-slate-900 dark:text-slate-100 tracking-tight">DURANTE 1RA SEMANA</h4>
+                  <span class="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold" id="matriz-etapa-durante-desc">8 actividades maestras</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-black text-emerald-700 dark:text-emerald-300 leading-tight" id="matriz-etapa-durante-pct">0%</div>
+                <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300" id="matriz-etapa-durante-cant">0 / 0 hechas</div>
+              </div>
+            </div>
+            <div class="w-full bg-slate-200/80 dark:bg-slate-700/80 h-2 rounded-full overflow-hidden mt-2.5">
+              <div id="matriz-etapa-durante-bar" class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Etapa 3: Después -->
+          <div onclick="filtrarMatrizPorEtapaDirecta('DESPUES')" class="glass-card p-3 rounded-xl border border-purple-200/90 dark:border-purple-900/50 bg-purple-50/50 dark:bg-purple-950/20 hover:border-purple-500 hover:shadow-xs cursor-pointer transition-all flex flex-col justify-between" title="Clic para filtrar actividades de Después del Inicio">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-black shadow-xs">3</span>
+                <div>
+                  <h4 class="text-xs font-black text-slate-900 dark:text-slate-100 tracking-tight">DESPUÉS DEL INICIO</h4>
+                  <span class="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold" id="matriz-etapa-despues-desc">2 actividades maestras</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-black text-purple-700 dark:text-purple-300 leading-tight" id="matriz-etapa-despues-pct">0%</div>
+                <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300" id="matriz-etapa-despues-cant">0 / 0 hechas</div>
+              </div>
+            </div>
+            <div class="w-full bg-slate-200/80 dark:bg-slate-700/80 h-2 rounded-full overflow-hidden mt-2.5">
+              <div id="matriz-etapa-despues-bar" class="bg-purple-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
           </div>
 
         </div>
@@ -1907,7 +1985,7 @@
      */
 
     // ESTADO GLOBAL DE EXPANSIÓN DE SUBACTIVIDADES EN LA MATRIZ TÁCTICA
-    let actividadesExpandidasSet = new Set(DESGLOSE_MAESTRO_ACTIVIDADES.map(a => a.id));
+    let actividadesExpandidasSet = new Set(); // Por default todas colapsadas
 
     // CONMUTADOR DE PESTAÑAS
     function switchTab(tabId) {
@@ -2927,6 +3005,43 @@
 
     // ESTADO GLOBAL DE EXPANSIÓN DE SUBACTIVIDADES EN LA MATRIZ TÁCTICA
 
+    let filtroEstadoMatriz = 'TODOS';
+
+    function filtrarMatrizPorEstado(estado) {
+      if (filtroEstadoMatriz === estado) {
+        filtroEstadoMatriz = 'TODOS';
+      } else {
+        filtroEstadoMatriz = estado;
+      }
+      actualizarEstilosBotonesLeyenda();
+      renderMatrizTacticaMonitoreo();
+    }
+
+    function actualizarEstilosBotonesLeyenda() {
+      const estados = ['TODOS', 'FOTO', 'HECHA', 'VENCIDA', 'NOAPLICA', 'PENDIENTE'];
+      estados.forEach(est => {
+        const btn = document.getElementById('btn-filtro-matriz-' + est);
+        if (!btn) return;
+        if (filtroEstadoMatriz === est) {
+          btn.className = 'px-2.5 py-1 rounded-lg border-2 border-blue-600 dark:border-blue-400 transition-all flex items-center gap-1.5 text-[11px] font-extrabold bg-blue-600 text-white shadow-md scale-105 cursor-pointer';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-blue-400 hover:text-blue-600 shadow-2xs cursor-pointer';
+        }
+      });
+    }
+
+    function filtrarMatrizPorEtapaDirecta(etapa) {
+      const elEtapa = document.getElementById('filtro-mon-etapa');
+      if (elEtapa) {
+        if (elEtapa.value === etapa) {
+          elEtapa.value = 'TODAS';
+        } else {
+          elEtapa.value = etapa;
+        }
+      }
+      renderMatrizTacticaMonitoreo();
+    }
+
     function conmutarTodasSubactividades(expandir) {
       if (expandir) {
         DESGLOSE_MAESTRO_ACTIVIDADES.forEach(a => actividadesExpandidasSet.add(a.id));
@@ -2963,6 +3078,74 @@
         ? [fSede] 
         : SEDES_CODIGOS_OFICIALES;
 
+      // 1. CÁLCULO DE AVANCE POR ETAPAS (CANTIDAD Y %) Y CONTEOS DE LEYENDA
+      const etapasKeys = ['ANTES', 'DURANTE', 'DESPUES'];
+      const metricasEtapas = {
+        ANTES: { totalEval: 0, hechas: 0, noaplica: 0, vencidas: 0, aplicables: 0, pct: 0 },
+        DURANTE: { totalEval: 0, hechas: 0, noaplica: 0, vencidas: 0, aplicables: 0, pct: 0 },
+        DESPUES: { totalEval: 0, hechas: 0, noaplica: 0, vencidas: 0, aplicables: 0, pct: 0 }
+      };
+
+      let cntFoto = 0;
+      let cntHecha = 0;
+      let cntVencida = 0;
+      let cntNoAplica = 0;
+      let cntPendiente = 0;
+
+      DESGLOSE_MAESTRO_ACTIVIDADES.forEach(act => {
+        const subsAct = (fArea === 'TODOS')
+          ? act.subactividades
+          : act.subactividades.filter(sub => coincideRol(fArea, sub.area || act.area));
+
+        subsAct.forEach(sub => {
+          sedesLista.forEach(sCod => {
+            const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
+            const st = reg.estado || 'PENDIENTE';
+            const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
+
+            if (hasEvi) cntFoto++;
+            if (st === 'COMPLETADA') cntHecha++;
+            else if (st === 'VENCIDA') cntVencida++;
+            else if (st === 'NO APLICA') cntNoAplica++;
+            else cntPendiente++;
+
+            if (metricasEtapas[act.etapa]) {
+              metricasEtapas[act.etapa].totalEval++;
+              if (st === 'COMPLETADA') metricasEtapas[act.etapa].hechas++;
+              else if (st === 'NO APLICA') metricasEtapas[act.etapa].noaplica++;
+              else if (st === 'VENCIDA') metricasEtapas[act.etapa].vencidas++;
+            }
+          });
+        });
+      });
+
+      // Actualizar contadores numéricos en los botones de leyenda/filtro
+      const bFoto = document.getElementById('badge-cnt-foto');
+      if (bFoto) bFoto.textContent = cntFoto;
+      const bHecha = document.getElementById('badge-cnt-hecha');
+      if (bHecha) bHecha.textContent = cntHecha;
+      const bVencida = document.getElementById('badge-cnt-vencida');
+      if (bVencida) bVencida.textContent = cntVencida;
+      const bNoAplica = document.getElementById('badge-cnt-noaplica');
+      if (bNoAplica) bNoAplica.textContent = cntNoAplica;
+      const bPendiente = document.getElementById('badge-cnt-pendiente');
+      if (bPendiente) bPendiente.textContent = cntPendiente;
+
+      // Actualizar tarjetas de avance de etapas (cantidad y %)
+      etapasKeys.forEach(eKey => {
+        const m = metricasEtapas[eKey];
+        m.aplicables = Math.max(0, m.totalEval - m.noaplica);
+        m.pct = m.aplicables > 0 ? Math.round((m.hechas / m.aplicables) * 100) : 0;
+        const prefix = (eKey === 'ANTES') ? 'matriz-etapa-antes' : ((eKey === 'DURANTE') ? 'matriz-etapa-durante' : 'matriz-etapa-despues');
+        const elCant = document.getElementById(prefix + '-cant');
+        const elPct = document.getElementById(prefix + '-pct');
+        const elBar = document.getElementById(prefix + '-bar');
+        if (elCant) elCant.textContent = `${m.hechas} / ${m.aplicables} hechas`;
+        if (elPct) elPct.textContent = `${m.pct}%`;
+        if (elBar) elBar.style.width = `${m.pct}%`;
+      });
+
+      // 2. FILTRADO DE ACTIVIDADES (POR ETAPA, POR ÁREA Y POR LEYENDA/ESTADO)
       let actividades = DESGLOSE_MAESTRO_ACTIVIDADES;
       if (fEtapa !== 'TODAS') {
         actividades = actividades.filter(a => a.etapa === fEtapa);
@@ -2973,12 +3156,39 @@
         });
       }
 
+      // Filtro interactivo de la leyenda (FOTO, HECHA, VENCIDA, NOAPLICA, PENDIENTE)
+      if (filtroEstadoMatriz !== 'TODOS') {
+        actividades = actividades.filter(act => {
+          const subsAct = (fArea === 'TODOS')
+            ? act.subactividades
+            : act.subactividades.filter(sub => coincideRol(fArea, sub.area || act.area));
+
+          return subsAct.some(sub => {
+            return sedesLista.some(sCod => {
+              const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
+              const st = reg.estado || 'PENDIENTE';
+              const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
+
+              if (filtroEstadoMatriz === 'FOTO') return hasEvi;
+              if (filtroEstadoMatriz === 'HECHA') return st === 'COMPLETADA';
+              if (filtroEstadoMatriz === 'VENCIDA') return st === 'VENCIDA';
+              if (filtroEstadoMatriz === 'NOAPLICA') return st === 'NO APLICA';
+              if (filtroEstadoMatriz === 'PENDIENTE') return st === 'PENDIENTE';
+              return true;
+            });
+          });
+        });
+
+        // Al filtrar por un estado específico de la leyenda, auto-expandir las actividades coincidentes
+        actividades.forEach(a => actividadesExpandidasSet.add(a.id));
+      }
+
       const badgeContador = document.getElementById('badge-contador-matriz');
       if (badgeContador) {
         badgeContador.textContent = `${actividades.length} actividades • ${sedesLista.length} sedes`;
       }
 
-      // 1. RENDERIZADO DEL ENCABEZADO CON LAS SEDES Y DIRECTORES REALES
+      // 3. RENDERIZADO DEL ENCABEZADO CON LAS SEDES Y DIRECTORES REALES
       if (thead) {
         thead.innerHTML = `
           <tr>
@@ -3011,12 +3221,48 @@
       }
 
       if (actividades.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="13" class="py-8 text-center text-slate-500 font-bold text-xs">No hay actividades que coincidan con los filtros seleccionados.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${4 + sedesLista.length + 1}" class="py-8 text-center text-slate-500 font-bold text-xs">No hay actividades que coincidan con los filtros seleccionados.</td></tr>`;
         return;
       }
 
-      // 2. RENDERIZADO FILA POR FILA (ACTIVIDAD + SUBACTIVIDADES ANIDADAS)
+      // 4. RENDERIZADO FILA POR FILA (CON SEPARADORES DE ETAPA)
+      let ultimaEtapaRender = null;
+
       actividades.forEach((act, idx) => {
+        // Separador de Etapa dentro de la tabla (cuando no está filtrado por una sola etapa)
+        if (fEtapa === 'TODAS' && act.etapa !== ultimaEtapaRender) {
+          ultimaEtapaRender = act.etapa;
+          const mEtapa = metricasEtapas[act.etapa] || { hechas: 0, aplicables: 0, pct: 0 };
+          const nombreEtapaBanner = (act.etapa === 'ANTES')
+            ? 'ETAPA 1: ANTES DEL INICIO (15 ACTIVIDADES)'
+            : ((act.etapa === 'DURANTE')
+              ? 'ETAPA 2: DURANTE LA PRIMERA SEMANA (8 ACTIVIDADES)'
+              : 'ETAPA 3: DESPUÉS DEL INICIO (2 ACTIVIDADES)');
+          const colorEtapaBanner = (act.etapa === 'ANTES')
+            ? 'bg-blue-600'
+            : ((act.etapa === 'DURANTE') ? 'bg-emerald-600' : 'bg-purple-600');
+
+          const trBanner = document.createElement('tr');
+          trBanner.className = 'bg-slate-200/95 dark:bg-slate-800/95 border-y-2 border-slate-300 dark:border-slate-700 sticky top-[48px] z-10 backdrop-blur-md';
+          trBanner.innerHTML = `
+            <td colspan="${4 + sedesLista.length + 1}" class="py-2 px-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full ${colorEtapaBanner}"></span>
+                  <span class="font-black text-xs text-slate-900 dark:text-slate-100 uppercase tracking-wide">${nombreEtapaBanner}</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-black">
+                  <span class="text-slate-600 dark:text-slate-300">Avance etapa:</span>
+                  <span class="text-blue-700 dark:text-blue-300 font-extrabold bg-white/70 dark:bg-slate-900/60 px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700">
+                    ${mEtapa.hechas} / ${mEtapa.aplicables} (${mEtapa.pct}%)
+                  </span>
+                </div>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(trBanner);
+        }
+
         const subactividadesFiltradas = (fArea === 'TODOS')
           ? act.subactividades
           : act.subactividades.filter(sub => coincideRol(fArea, sub.area || act.area));
@@ -3220,18 +3466,16 @@
                 ⏰ ${sub.hora || '18:00'}
               </td>
               ${celdasSubSedesHtml}
-              <td class="py-2 px-2 text-center font-bold text-xs border-l border-slate-100 dark:border-slate-800 ${pctSubFila === 100 ? 'text-emerald-700 dark:text-emerald-400 font-black' : 'text-slate-600 dark:text-slate-300'}">
+              <td class="py-2 px-2 text-center font-bold text-[10.5px] border-l border-slate-100 dark:border-slate-800 ${pctSubFila === 100 ? 'text-emerald-700 font-black' : 'text-slate-600 dark:text-slate-400'}">
                 ${pctSubFila}%
               </td>
             `;
-
             tbody.appendChild(trSub);
           });
         }
       });
     }
 
-    // VISOR RÁPIDO DE EVIDENCIA EN MODAL FLOTANTE (ONE-CLICK PREVIEW)
     function abrirVisorEvidencia(actId, sCod, evidenciaUrl, nombreAct, resp, fecha) {
       const urlDecodificada = decodeURIComponent(evidenciaUrl || '');
       const tituloDecodificado = decodeURIComponent(nombreAct || 'Evidencia de Actividad');
