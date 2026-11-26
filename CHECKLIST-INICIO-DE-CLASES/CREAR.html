@@ -681,197 +681,85 @@
 
       </div>
 
-      <!-- CONMUTADOR DE VISTAS DE MONITOREO: RESUMEN vs MATRIZ TÁCTICA -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 pb-0.5">
-        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 border border-white/60 dark:border-slate-700">
-          <button id="btn-vista-resumen" onclick="conmutarVistaMonitoreo('resumen')" type="button" class="px-3 py-1 rounded-lg text-xs font-black transition-all bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-white flex items-center gap-1.5">
-            <i class="fa-solid fa-chart-column text-[11px]"></i>
-            <span>Resumen por Sede</span>
-          </button>
-          <button id="btn-vista-matriz" onclick="conmutarVistaMonitoreo('matriz')" type="button" class="px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-blue-600 dark:text-slate-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-table-cells text-[11px]"></i>
-            <span>Matriz Táctica Sedes & Evidencias</span>
-            <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-          </button>
-        </div>
-        <div class="text-[11px] text-slate-500 font-semibold hidden md:flex items-center gap-2.5">
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Cumplida</span>
-          <span class="inline-flex items-center gap-1"><i class="fa-solid fa-camera text-blue-600 text-[10px]"></i> Con Evidencia (1 Clic)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Vencida</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span> No Aplica</span>
-        </div>
-      </div>
-
-      <!-- VISTA 1: RESUMEN 2 COLUMNAS (TABLA SEDES A LA IZQ + TABLA ETAPAS A LA DER) -->
-      <div id="monitoreo-vista-resumen" class="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-start">
-
-        <!-- COLUMNA IZQUIERDA (6 cols en XL): CUMPLIMIENTO POR SEDE -->
-        <section class="glass-card p-3 sm:p-4 space-y-2.5 xl:col-span-6">
-          <div class="flex items-center justify-between pb-1.5 border-b border-white/50 dark:border-white/10">
-            <h3 class="text-xs font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-              <i class="fa-solid fa-building text-blue-600"></i>
-              <span>Cumplimiento por Sede</span>
-            </h3>
-            <span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/40 px-2 py-0.5 rounded-full" id="badge-total-sedes-eval">
-              7 sedes
-            </span>
-          </div>
-
-          <div class="overflow-x-auto rounded-xl border border-white/60 dark:border-white/10 max-h-[460px] overflow-y-auto">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-white/60 dark:bg-slate-800/60 sticky top-0 z-10 text-[10px] font-black uppercase text-slate-500 tracking-wider border-b border-white/60 dark:border-white/10 backdrop-blur-md">
-                <tr>
-                  <th class="py-2.5 px-3">Sede / Responsable</th>
-                  <th class="py-2.5 px-2 text-center text-emerald-600 font-bold" title="Completadas">Completadas</th>
-                  <th class="py-2.5 px-2 text-center text-red-500 font-bold" title="Vencidas">Vencidas</th>
-                  <th class="py-2.5 px-2 text-center text-slate-400 font-bold" title="No Aplica">No Aplica</th>
-                  <th class="py-2.5 px-2 text-center w-24">Avance</th>
-                  <th class="py-2.5 px-1.5 text-center w-8"></th>
-                </tr>
-              </thead>
-              <tbody id="tabla-sedes-monitoreo-body" class="divide-y divide-white/40 dark:divide-white/10 font-medium">
-                <!-- Render dinámico -->
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- COLUMNA DERECHA (6 cols en XL): AVANCE POR ETAPA + MONITOR DE SUBACTIVIDADES CON AROS DE PROGRESO -->
-        <div class="space-y-3 xl:col-span-6">
+      <!-- ========================================================
+           VISTA MAESTRA UNIFICADA: MATRIZ TÁCTICA DE CUMPLIMIENTO & EVIDENCIAS
+           Una sola vista integrada y sin redundancias para el Director Zonal y Procesos.
+           Integra sedes en encabezados y actividades con desglose jerárquico de subactividades.
+           ======================================================== -->
+      <section class="glass-card p-3.5 sm:p-5 space-y-3.5">
+        
+        <!-- TOOLBAR DE LA MATRIZ: TÍTULO, ACCIONES DE EXPANSIÓN Y LEYENDA -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-700/80">
           
-          <!-- PARTE SUPERIOR: CUMPLIMIENTO POR ETAPA -->
-          <section class="glass-card p-3 sm:p-4 space-y-2.5">
-            <div class="flex items-center justify-between pb-1.5 border-b border-white/50 dark:border-white/10">
-              <h3 class="text-xs font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <i class="fa-solid fa-stairs text-emerald-600"></i>
-                <span>Avance por Etapa</span>
-              </h3>
-              <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/40 px-2 py-0.5 rounded-full">
-                3 etapas
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm shadow-sm">
+              <i class="fa-solid fa-table-cells text-base"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                  Matriz Táctica Operativa Integral
+                </h3>
+                <span id="badge-contador-matriz" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200 dark:border-blue-700">
+                  25 actividades • 8 sedes
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 font-medium mt-0.5">
+                Supervisión directa por sede y subactividad. Clic en <strong class="text-blue-600 dark:text-blue-400 font-bold">📷</strong> para abrir la evidencia fotográfica sin filtros.
+              </p>
+            </div>
+          </div>
+
+          <!-- BOTONES DE EXPANSIÓN GLOBAL Y LEYENDA TÁCTICA -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            
+            <div class="flex items-center gap-1 bg-slate-100/90 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
+              <button type="button" onclick="conmutarTodasSubactividades(true)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 hover:text-blue-600 shadow-2xs transition-all flex items-center gap-1.5" title="Mostrar todas las subactividades">
+                <i class="fa-solid fa-angles-down text-[10px] text-blue-500"></i>
+                <span>Expandir Todo</span>
+              </button>
+              <button type="button" onclick="conmutarTodasSubactividades(false)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 hover:text-blue-600 shadow-2xs transition-all flex items-center gap-1.5" title="Ocultar subactividades y ver solo actividades">
+                <i class="fa-solid fa-angles-up text-[10px] text-slate-400"></i>
+                <span>Colapsar Todo</span>
+              </button>
+            </div>
+
+            <!-- LEYENDA ELEGANTE DE ESTADOS CON ALTO CONTRASTE -->
+            <div class="hidden xl:flex items-center gap-2 text-[10.5px] font-bold">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-200 border border-emerald-300 flex items-center gap-1 shadow-2xs">
+                <i class="fa-solid fa-camera text-blue-600 text-[10px]"></i> Con Foto (Clic)
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200/80 flex items-center gap-1">
+                ✓ Hecha
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-200 border border-rose-300 flex items-center gap-1">
+                🚨 Vencida
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-300 flex items-center gap-1">
+                🔒 No Aplica
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200 border border-amber-200 flex items-center gap-1">
+                ⏳ Pendiente
               </span>
             </div>
 
-            <div class="overflow-x-auto rounded-xl border border-white/60 dark:border-white/10">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-white/60 dark:bg-slate-800/60 text-[10px] font-black uppercase text-slate-500 tracking-wider border-b border-white/60 dark:border-white/10">
-                  <tr>
-                    <th class="py-2 px-3">Etapa Operativa</th>
-                    <th class="py-2 px-2 text-center" title="Total Tareas">Total</th>
-                    <th class="py-2 px-2 text-center text-emerald-600 font-bold" title="Completadas">Completadas</th>
-                    <th class="py-2 px-2 text-center text-red-500 font-bold" title="Vencidas">Vencidas</th>
-                    <th class="py-2 px-2 text-center w-24">Progreso</th>
-                    <th class="py-2 px-2 text-center">Estado</th>
-                  </tr>
-                </thead>
-                <tbody id="tabla-etapas-monitoreo-body" class="divide-y divide-white/40 dark:divide-white/10 font-medium">
-                  <!-- Render dinámico de etapas ANTES, DURANTE, DESPUES -->
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- PARTE INFERIOR (APROVECHA EL ESPACIO VACÍO): ACTIVIDADES Y SUBACTIVIDADES CON AROS DE PROGRESO -->
-          <section class="glass-card p-3 sm:p-3.5 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-white/50 dark:border-white/10">
-              <div class="flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-[10px] font-black">
-                  <i class="fa-solid fa-list-check"></i>
-                </span>
-                <h4 class="text-xs font-black text-slate-900 dark:text-slate-100 flex items-center gap-1">
-                  <span>Actividades & Subactividades</span>
-                </h4>
-              </div>
-
-              <!-- CHIPS FILTRO POR ETAPA (ANTES / DURANTE / DESPUÉS / TODAS) -->
-              <div id="chips-etapa-actividades" class="flex items-center gap-1 text-[10px]">
-                <button onclick="filtrarEtapaActividades('TODAS')" id="chip-act-TODAS" type="button" class="px-2 py-0.5 rounded-full font-bold transition-all bg-indigo-600 text-white shadow-xs">
-                  Todas (25)
-                </button>
-                <button onclick="filtrarEtapaActividades('ANTES')" id="chip-act-ANTES" type="button" class="px-2 py-0.5 rounded-full font-bold transition-all bg-white/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-indigo-100">
-                  Antes (15)
-                </button>
-                <button onclick="filtrarEtapaActividades('DURANTE')" id="chip-act-DURANTE" type="button" class="px-2 py-0.5 rounded-full font-bold transition-all bg-white/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-indigo-100">
-                  Durante (8)
-                </button>
-                <button onclick="filtrarEtapaActividades('DESPUES')" id="chip-act-DESPUES" type="button" class="px-2 py-0.5 rounded-full font-bold transition-all bg-white/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-indigo-100">
-                  Después (2)
-                </button>
-              </div>
-            </div>
-
-            <!-- BOTONES PÍLDORA CON MINI ARO DE PROGRESO (25 ACTIVIDADES COMPLETAS) -->
-            <div id="contenedor-botones-actividades" class="flex flex-wrap items-center gap-1.5 max-h-[145px] overflow-y-auto pr-1">
-              <!-- Render dinámico de botones de actividades con SVG ring -->
-            </div>
-
-            <!-- DESGLOSE DESPLEGABLE DE SUBACTIVIDADES DE LA ACTIVIDAD SELECCIONADA -->
-            <div id="panel-desglose-subactividades" class="hidden p-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
-              <div class="flex items-center justify-between pb-1 border-b border-slate-200/60 dark:border-slate-800">
-                <span class="text-[11px] font-black text-slate-800 dark:text-slate-200 truncate" id="subact-titulo-actividad">
-                  Subactividades
-                </span>
-                <button onclick="cerrarDesgloseSubactividades()" type="button" class="text-slate-400 hover:text-slate-600 text-[11px]">
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-              <div id="subact-items-lista" class="space-y-1.5 max-h-[160px] overflow-y-auto pr-1">
-                <!-- Render dinámico de subactividades -->
-              </div>
-            </div>
-
-          </section>
+          </div>
 
         </div>
 
-      </div>
+        <!-- TABLA MATRIZ TÁCTICA CON SUBACTIVIDADES INTEGRADA -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-sm max-h-[640px] overflow-y-auto">
+          <table class="w-full text-left text-xs min-w-[980px] border-collapse">
+            <thead class="bg-slate-100/95 dark:bg-slate-800/95 sticky top-0 z-20 text-[11px] font-black uppercase text-slate-800 dark:text-slate-100 tracking-wider border-b-2 border-slate-300 dark:border-slate-700 backdrop-blur-md shadow-xs" id="tabla-matriz-tactica-header">
+              <!-- Render dinámico del encabezado con sedes y directores -->
+            </thead>
+            <tbody id="tabla-matriz-tactica-body" class="divide-y divide-slate-200/70 dark:divide-slate-800/70 font-medium">
+              <!-- Render dinámico de actividades y subactividades -->
+            </tbody>
+          </table>
+        </div>
 
-      <!-- VISTA 2: MATRIZ TÁCTICA CONSOLIDADA (SEDES x ACTIVIDADES CON VISOR RÁPIDO) -->
-      <div id="monitoreo-vista-matriz" class="hidden space-y-3">
-        <section class="glass-card p-3 sm:p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/50 dark:border-white/10">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-blue-600/20 text-blue-600 flex items-center justify-center text-xs font-black">
-                <i class="fa-solid fa-table-cells"></i>
-              </span>
-              <div>
-                <h3 class="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
-                  Matriz Táctica Consolidada de Sedes y Evidencias Digitales
-                </h3>
-                <p class="text-[10.5px] text-slate-500 font-medium">
-                  Haga clic directo en cualquier icono <strong class="text-blue-600 font-black">📷</strong> para abrir inmediatamente la evidencia de esa sede sin filtros engorrosos.
-                </p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 text-[10px]">
-              <span class="text-slate-400 font-bold" id="badge-contador-matriz">25 actividades • 8 sedes</span>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto rounded-xl border border-white/60 dark:border-white/10 shadow-inner max-h-[580px] overflow-y-auto">
-            <table class="w-full text-left text-xs min-w-[920px]">
-              <thead class="bg-white/80 dark:bg-slate-800/90 sticky top-0 z-10 text-[10.5px] font-black uppercase text-slate-600 dark:text-slate-300 tracking-wider border-b border-white/60 dark:border-white/10 backdrop-blur-md">
-                <tr>
-                  <th class="py-2.5 px-3 w-10 text-center">N°</th>
-                  <th class="py-2.5 px-3">Actividad / Responsable</th>
-                  <th class="py-2.5 px-2 text-center w-20">Etapa</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">LCE</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">SJL</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">IND</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">HDM</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">SAN</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">COM</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600 bg-blue-50/50 dark:bg-blue-900/20">PTP</th>
-                  <th class="py-2.5 px-2 text-center w-14 font-black text-blue-600">VMT</th>
-                  <th class="py-2.5 px-2 text-center w-16">Avance</th>
-                </tr>
-              </thead>
-              <tbody id="tabla-matriz-tactica-body" class="divide-y divide-white/40 dark:divide-white/10 font-medium">
-                <!-- Render dinámico fila por fila -->
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
+      </section>
 
     </div>
 
@@ -2658,37 +2546,30 @@
       showToast('Filtros restablecidos');
     }
 
-    // CONMUTADOR ENTRE VISTA RESUMEN Y MATRIZ TÁCTICA DE MONITOREO
-    function conmutarVistaMonitoreo(vista) {
-      const vResumen = document.getElementById('monitoreo-vista-resumen');
-      const vMatriz = document.getElementById('monitoreo-vista-matriz');
-      const btnResumen = document.getElementById('btn-vista-resumen');
-      const btnMatriz = document.getElementById('btn-vista-matriz');
+    // ESTADO GLOBAL DE EXPANSIÓN DE SUBACTIVIDADES EN LA MATRIZ TÁCTICA
+    let actividadesExpandidasSet = new Set(DESGLOSE_MAESTRO_ACTIVIDADES.map(a => a.id));
 
-      if (vista === 'matriz') {
-        if (vResumen) vResumen.classList.add('hidden');
-        if (vMatriz) vMatriz.classList.remove('hidden');
-        if (btnMatriz) {
-          btnMatriz.className = 'px-3 py-1 rounded-lg text-xs font-black transition-all bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-white flex items-center gap-1.5';
-        }
-        if (btnResumen) {
-          btnResumen.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-blue-600 dark:text-slate-400 flex items-center gap-1.5';
-        }
-        renderMatrizTacticaMonitoreo();
+    function conmutarTodasSubactividades(expandir) {
+      if (expandir) {
+        DESGLOSE_MAESTRO_ACTIVIDADES.forEach(a => actividadesExpandidasSet.add(a.id));
       } else {
-        if (vMatriz) vMatriz.classList.add('hidden');
-        if (vResumen) vResumen.classList.remove('hidden');
-        if (btnResumen) {
-          btnResumen.className = 'px-3 py-1 rounded-lg text-xs font-black transition-all bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-white flex items-center gap-1.5';
-        }
-        if (btnMatriz) {
-          btnMatriz.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-blue-600 dark:text-slate-400 flex items-center gap-1.5';
-        }
+        actividadesExpandidasSet.clear();
       }
+      renderMatrizTacticaMonitoreo();
     }
 
-    // RENDER DE MATRIZ TÁCTICA CONSOLIDADA (SEDES x ACTIVIDADES CON ACCESO DIRECTO A EVIDENCIAS 📷)
+    function toggleExpandirActividadMatriz(actId) {
+      if (actividadesExpandidasSet.has(actId)) {
+        actividadesExpandidasSet.delete(actId);
+      } else {
+        actividadesExpandidasSet.add(actId);
+      }
+      renderMatrizTacticaMonitoreo();
+    }
+
+    // RENDER DE MATRIZ TÁCTICA OPERATIVA CON SUBACTIVIDADES INTEGRADA (VISTA MAESTRA)
     function renderMatrizTacticaMonitoreo() {
+      const thead = document.getElementById('tabla-matriz-tactica-header');
       const tbody = document.getElementById('tabla-matriz-tactica-body');
       if (!tbody) return;
       tbody.innerHTML = '';
@@ -2698,9 +2579,11 @@
       const fEtapa = document.getElementById('filtro-mon-etapa')?.value || 'TODAS';
       const fSede = document.getElementById('filtro-mon-sede')?.value || 'TODAS';
 
+      // 8 sedes oficiales Vonex (excluye cualquier sede 'TODAS' o nula)
+      const SEDES_CODIGOS_OFICIALES = ['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'];
       const sedesLista = (fSede !== 'TODAS') 
         ? [fSede] 
-        : ['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'];
+        : SEDES_CODIGOS_OFICIALES;
 
       let actividades = DESGLOSE_MAESTRO_ACTIVIDADES;
       if (fEtapa !== 'TODAS') {
@@ -2717,99 +2600,256 @@
         badgeContador.textContent = `${actividades.length} actividades • ${sedesLista.length} sedes`;
       }
 
+      // 1. RENDERIZADO DEL ENCABEZADO CON LAS SEDES Y DIRECTORES REALES
+      if (thead) {
+        thead.innerHTML = `
+          <tr>
+            <th class="py-3 px-3 w-10 text-center text-slate-900 dark:text-slate-100 font-extrabold border-b border-slate-300 dark:border-slate-700">N°</th>
+            <th class="py-3 px-3 text-slate-900 dark:text-slate-100 font-black tracking-wide border-b border-slate-300 dark:border-slate-700 min-w-[280px]">
+              ACTIVIDAD & SUBACTIVIDAD
+            </th>
+            <th class="py-3 px-2 text-center w-28 text-slate-800 dark:text-slate-200 font-extrabold border-b border-slate-300 dark:border-slate-700">
+              RESPONSABLE
+            </th>
+            <th class="py-3 px-2 text-center w-20 text-slate-800 dark:text-slate-200 font-extrabold border-b border-slate-300 dark:border-slate-700">
+              ETAPA
+            </th>
+            ${sedesLista.map(sCod => {
+              const infoSede = (MOCK_STATE.sedes || []).find(s => s.cod === sCod) || { nombre: sCod, director: sCod, pct: 0 };
+              const dirNombre = (infoSede.director || '').split(' ')[0] || sCod;
+              return `
+                <th class="py-2.5 px-2 text-center w-20 font-black border-l border-b border-slate-300 dark:border-slate-700 bg-blue-50/60 dark:bg-blue-950/40">
+                  <div class="text-blue-700 dark:text-blue-300 font-black text-xs leading-tight">${sCod}</div>
+                  <div class="text-[10px] font-bold text-slate-700 dark:text-slate-200 truncate max-w-[70px] mx-auto leading-tight" title="${infoSede.director || sCod}">${dirNombre}</div>
+                  <span class="text-[9.5px] font-black text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 rounded px-1.5 py-0.2 mt-0.5 inline-block">${infoSede.pct || 0}%</span>
+                </th>
+              `;
+            }).join('')}
+            <th class="py-3 px-2 text-center w-20 text-slate-900 dark:text-slate-100 font-black border-l border-b border-slate-300 dark:border-slate-700">
+              AVANCE
+            </th>
+          </tr>
+        `;
+      }
+
       if (actividades.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-slate-400 text-xs">No hay actividades que coincidan con los filtros.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="13" class="py-8 text-center text-slate-500 font-bold text-xs">No hay actividades que coincidan con los filtros seleccionados.</td></tr>`;
         return;
       }
 
+      // 2. RENDERIZADO FILA POR FILA (ACTIVIDAD + SUBACTIVIDADES ANIDADAS)
       actividades.forEach((act, idx) => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all border-b border-white/40 dark:border-white/10';
+        const subactividadesFiltradas = (fArea === 'TODOS')
+          ? act.subactividades
+          : act.subactividades.filter(sub => coincideRol(fArea, sub.area || act.area));
 
+        const estaExpandida = actividadesExpandidasSet.has(act.id);
         const num = act.orden || (idx + 1);
         const etapaNombre = (act.etapa === 'ANTES') ? 'Antes' : ((act.etapa === 'DURANTE') ? 'Durante' : 'Después');
         const etapaBadge = (act.etapa === 'ANTES') 
-          ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' 
+          ? 'bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800' 
           : ((act.etapa === 'DURANTE') 
-            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' 
-            : 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300');
+            ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' 
+            : 'bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300 border border-purple-200 dark:border-purple-800');
 
-        let totalCumplidas = 0;
-        let totalAplicables = 0;
+        let totalSubsCompletadas = 0;
+        let totalSubsAplicables = 0;
 
-        // Render de celdas para cada una de las 8 sedes
-        const celdasSedesHtml = ['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'].map(sCod => {
-          const reg = obtenerEstadoSubactividad(act, null, sCod, fChk);
-          const st = reg.estado || 'PENDIENTE';
-          const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
+        // Fila Nivel 1: Actividad Principal
+        const trAct = document.createElement('tr');
+        trAct.className = 'bg-slate-100/90 dark:bg-slate-800/90 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition-all border-b border-slate-300/80 dark:border-slate-700 cursor-pointer select-none';
+        trAct.onclick = function(e) {
+          if (e.target.closest('button')) return;
+          toggleExpandirActividadMatriz(act.id);
+        };
 
-          if (st === 'COMPLETADA') {
-            totalCumplidas++;
-            totalAplicables++;
-            if (hasEvi) {
-              return `
-                <td class="py-2 px-1 text-center">
-                  <button type="button" onclick="abrirVisorEvidencia('${act.id}', '${sCod}', '${encodeURIComponent(reg.evidencia)}', '${encodeURIComponent(act.nombre)}', '${encodeURIComponent(reg.usuario || act.responsable)}', '${reg.fecha || ''}')" class="mx-auto px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/60 dark:hover:bg-emerald-800 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-600 text-[10px] font-black flex items-center justify-center gap-1 shadow-2xs hover:scale-105 transition-all cursor-pointer" title="Ver evidencia de ${sCod} (clic directo)">
-                    <i class="fa-solid fa-camera text-blue-600 text-[9px]"></i>
-                    <span>✓</span>
-                  </button>
-                </td>
-              `;
+        // Resumen por sede para la actividad
+        const celdasActSedesHtml = sedesLista.map(sCod => {
+          let subsHechas = 0;
+          let subsNoAplica = 0;
+          let subsVencidas = 0;
+          let tieneFotoAlguna = false;
+
+          subactividadesFiltradas.forEach(sub => {
+            const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
+            if (reg.estado === 'COMPLETADA') {
+              subsHechas++;
+              totalSubsCompletadas++;
+              totalSubsAplicables++;
+              if (reg.evidencia && !tieneFotoAlguna) {
+                tieneFotoAlguna = true;
+              }
+            } else if (reg.estado === 'NO APLICA') {
+              subsNoAplica++;
+            } else if (reg.estado === 'VENCIDA') {
+              subsVencidas++;
+              totalSubsAplicables++;
             } else {
-              return `
-                <td class="py-2 px-1 text-center">
-                  <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 text-[10px] font-black" title="Completada sin foto">✓</span>
-                </td>
-              `;
+              totalSubsAplicables++;
             }
-          } else if (st === 'NO APLICA') {
+          });
+
+          const totalS = subactividadesFiltradas.length;
+
+          if (subsNoAplica === totalS && totalS > 0) {
             return `
-              <td class="py-2 px-1 text-center">
-                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" title="${reg.nota || 'No aplica'}">N/A</span>
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold text-slate-600 dark:text-slate-400 bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600">🔒 N/A</span>
               </td>
             `;
-          } else if (st === 'VENCIDA') {
-            totalAplicables++;
+          } else if (subsHechas === totalS && totalS > 0) {
             return `
-              <td class="py-2 px-1 text-center">
-                <span class="inline-block px-1.5 py-0.5 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-300 text-[10px] font-black animate-pulse" title="Vencida">🚨</span>
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 text-[10.5px] font-black shadow-2xs">
+                  ${tieneFotoAlguna ? `<i class="fa-solid fa-camera text-blue-600 text-[9.5px]"></i>` : ''}
+                  <span>${subsHechas}/${totalS} ✓</span>
+                </span>
+              </td>
+            `;
+          } else if (subsHechas > 0) {
+            return `
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700 text-[10.5px] font-black">
+                  ${tieneFotoAlguna ? `<i class="fa-solid fa-camera text-blue-600 text-[9.5px]"></i>` : ''}
+                  <span>${subsHechas}/${totalS}</span>
+                </span>
+              </td>
+            `;
+          } else if (subsVencidas > 0) {
+            return `
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
+                <span class="inline-block px-1.5 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700 text-[10px] font-black animate-pulse">🚨 Vencida</span>
               </td>
             `;
           } else {
-            totalAplicables++;
             return `
-              <td class="py-2 px-1 text-center">
-                <span class="inline-block px-1 text-[10px] text-slate-400">⏳</span>
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 text-slate-400 font-semibold text-[10.5px]">
+                0/${totalS}
               </td>
             `;
           }
         }).join('');
 
-        const pctFila = totalAplicables > 0 ? Math.round((totalCumplidas / totalAplicables) * 100) : 0;
+        const pctAct = totalSubsAplicables > 0 ? Math.round((totalSubsCompletadas / totalSubsAplicables) * 100) : 0;
 
-        tr.innerHTML = `
-          <td class="py-2 px-3 text-center font-bold text-slate-400 text-[11px]">${num}</td>
-          <td class="py-2 px-3 min-w-[200px] max-w-[280px]">
-            <div class="font-bold text-xs text-slate-800 dark:text-slate-100 truncate" title="${act.nombre}">
-              ${act.nombre}
-            </div>
-            <div class="text-[10px] text-slate-500 font-medium flex items-center gap-1">
-              <i class="fa-solid fa-user-tie text-[9px] text-blue-500"></i>
-              <span>${act.responsable}</span>
+        trAct.innerHTML = `
+          <td class="py-2.5 px-2 text-center">
+            <button type="button" class="w-6 h-6 rounded-md bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 flex items-center justify-center text-[10px] font-bold shadow-2xs hover:bg-blue-50">
+              <i class="fa-solid ${estaExpandida ? 'fa-chevron-down text-blue-600' : 'fa-chevron-right'}"></i>
+            </button>
+          </td>
+          <td class="py-2.5 px-3">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-xs text-slate-900 dark:text-slate-100">
+                ${act.nombre}
+              </span>
+              <span class="text-[9.5px] font-black px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                ${subactividadesFiltradas.length} subactividades
+              </span>
             </div>
           </td>
-          <td class="py-2 px-2 text-center">
-            <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase ${etapaBadge}">
+          <td class="py-2.5 px-2 text-center text-xs font-bold text-slate-800 dark:text-slate-200">
+            ${act.responsable || act.area}
+          </td>
+          <td class="py-2.5 px-2 text-center">
+            <span class="px-2 py-0.5 rounded text-[9.5px] font-black uppercase ${etapaBadge}">
               ${etapaNombre}
             </span>
           </td>
-          ${celdasSedesHtml}
-          <td class="py-2 px-2 text-center font-black text-xs ${pctFila === 100 ? 'text-emerald-600' : 'text-slate-700 dark:text-slate-200'}">
-            ${pctFila}%
+          ${celdasActSedesHtml}
+          <td class="py-2.5 px-2 text-center font-black text-xs border-l border-slate-200 dark:border-slate-700 ${pctAct === 100 ? 'text-emerald-700 dark:text-emerald-400 font-black' : 'text-slate-800 dark:text-slate-200'}">
+            ${pctAct}%
           </td>
         `;
+        tbody.appendChild(trAct);
 
-        tbody.appendChild(tr);
+        // Filas Nivel 2: Subactividades (solo si la actividad está expandida)
+        if (estaExpandida) {
+          subactividadesFiltradas.forEach((sub, sIdx) => {
+            const trSub = document.createElement('tr');
+            trSub.className = 'bg-white dark:bg-slate-900/90 hover:bg-blue-50/40 dark:hover:bg-slate-800/50 transition-all border-b border-slate-100 dark:border-slate-800/80';
+
+            let subsCompletadasFila = 0;
+            let subsAplicablesFila = 0;
+
+            const celdasSubSedesHtml = sedesLista.map(sCod => {
+              const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
+              const st = reg.estado || 'PENDIENTE';
+              const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
+
+              if (st === 'COMPLETADA') {
+                subsCompletadasFila++;
+                subsAplicablesFila++;
+                if (hasEvi) {
+                  return `
+                    <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
+                      <button type="button" onclick="abrirVisorEvidencia('${act.id}', '${sCod}', '${encodeURIComponent(reg.evidencia)}', '${encodeURIComponent(sub.texto || act.nombre)}', '${encodeURIComponent(reg.usuario || sub.area || act.responsable)}', '${reg.fecha || ''}')" class="mx-auto px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/70 dark:hover:bg-emerald-800 text-emerald-900 dark:text-emerald-100 border border-emerald-300 dark:border-emerald-600 font-black text-[10px] flex items-center justify-center gap-1 shadow-2xs hover:scale-105 transition-all cursor-pointer" title="Ver foto de ${sCod} (clic directo)">
+                        <i class="fa-solid fa-camera text-blue-600 text-[9.5px]"></i>
+                        <span>✓</span>
+                      </button>
+                    </td>
+                  `;
+                } else {
+                  return `
+                    <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
+                      <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 text-[10px] font-black" title="Completada sin foto">✓</span>
+                    </td>
+                  `;
+                }
+              } else if (st === 'NO APLICA') {
+                return `
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
+                    <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" title="${reg.nota || 'No aplica'}">🔒 N/A</span>
+                  </td>
+                `;
+              } else if (st === 'VENCIDA') {
+                subsAplicablesFila++;
+                return `
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
+                    <span class="inline-block px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 border border-rose-300 text-[10px] font-black animate-pulse" title="Vencida">🚨</span>
+                  </td>
+                `;
+              } else {
+                subsAplicablesFila++;
+                return `
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 text-slate-400 text-[11px]">
+                    ⏳
+                  </td>
+                `;
+              }
+            }).join('');
+
+            const pctSubFila = subsAplicablesFila > 0 ? Math.round((subsCompletadasFila / subsAplicablesFila) * 100) : 0;
+
+            trSub.innerHTML = `
+              <td class="py-2 px-2 text-center text-slate-400 font-bold text-[10px]">
+                ↳
+              </td>
+              <td class="py-2 px-3">
+                <div class="pl-4 flex items-center gap-2">
+                  <span class="font-mono text-[10px] font-bold text-blue-600 dark:text-blue-400 shrink-0">
+                    ${num}.${sub.orden || (sIdx + 1)}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate" title="${sub.texto}">
+                    ${sub.texto}
+                  </span>
+                </div>
+              </td>
+              <td class="py-2 px-2 text-center text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                ${sub.area || act.responsable}
+              </td>
+              <td class="py-2 px-2 text-center text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                ⏰ ${sub.hora || '18:00'}
+              </td>
+              ${celdasSubSedesHtml}
+              <td class="py-2 px-2 text-center font-bold text-xs border-l border-slate-100 dark:border-slate-800 ${pctSubFila === 100 ? 'text-emerald-700 dark:text-emerald-400 font-black' : 'text-slate-600 dark:text-slate-300'}">
+                ${pctSubFila}%
+              </td>
+            `;
+
+            tbody.appendChild(trSub);
+          });
+        }
       });
     }
 
@@ -4737,6 +4777,7 @@
       renderTablaEtapasMonitoreo();
       renderRadarActividadesHoy();
       renderActividadesArosProgreso();
+      renderMatrizTacticaMonitoreo();
 
       // Aplicar de inmediato los datos del usuario y rol inyectados por el servidor (carga instantánea sin parpadeo)
       if (SERVER_INITIAL_DATA && SERVER_INITIAL_DATA.usuario) {
@@ -4775,12 +4816,14 @@
             MOCK_STATE.sedes = ctx.sedes;
             renderSedesCobertura();
             renderTablaSedesMonitoreo();
+            renderMatrizTacticaMonitoreo();
           }
           if (ctx.seguimientoReal) {
             MOCK_STATE.seguimientoReal = ctx.seguimientoReal;
             renderTablaSedesMonitoreo();
             renderTablaEtapasMonitoreo();
             renderActividadesArosProgreso();
+            renderMatrizTacticaMonitoreo();
             if (actividadSeleccionadaId) {
               mostrarDesgloseActividad(actividadSeleccionadaId);
             }

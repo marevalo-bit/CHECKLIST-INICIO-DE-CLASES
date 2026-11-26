@@ -773,13 +773,16 @@ function apiObtenerContextoCrear() {
 
   // Remover duplicados por código de sede
   const mapaSedesUnicas = {};
+  const SEDES_OFICIALES = ["LCE", "SJL", "IND", "HDM", "SAN", "COM", "PTP", "VMT"];
   sedesFromDirectorio.forEach(s => {
-    if (!mapaSedesUnicas[s.cod]) mapaSedesUnicas[s.cod] = s;
+    if (s && s.cod && SEDES_OFICIALES.includes(s.cod.toUpperCase())) {
+      mapaSedesUnicas[s.cod.toUpperCase()] = s;
+    }
   });
 
-  let listaSedesCodigos = Object.keys(mapaSedesUnicas);
+  let listaSedesCodigos = SEDES_OFICIALES.filter(c => mapaSedesUnicas[c] !== undefined);
   if (listaSedesCodigos.length === 0) {
-    listaSedesCodigos = ["LCE", "SJL", "IND", "HDM", "SAN", "COM", "PTP", "VMT"];
+    listaSedesCodigos = SEDES_OFICIALES;
   }
 
   // 3. Leer registros reales de _BD_SEGUIMIENTO para calcular avances reales por sede y actividad
