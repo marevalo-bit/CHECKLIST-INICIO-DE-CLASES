@@ -564,123 +564,6 @@
          PESTAÑA 2: MONITOREO GLOBAL (PROCESOS & DIRECTOR ZONAL)
          ======================================================== -->
     <div id="tab-content-monitoreo" class="space-y-3.5 hidden">
-      
-      <!-- BARRA DE FILTROS COMPACTA SUPERIOR CON ACCIÓN DE RESET -->
-      <div class="glass-card px-3.5 py-2">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          
-          <div class="flex items-center gap-1.5">
-            <span class="w-5 h-5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-[10px] font-black">
-              <i class="fa-solid fa-filter"></i>
-            </span>
-            <span class="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight">
-              Filtros
-            </span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 flex-1 justify-end">
-            <!-- CHECKLIST: CONCRETO (Universidad • Fecha) -->
-            <div class="min-w-[170px] max-w-[210px]">
-              <select id="filtro-mon-checklist" onchange="filtrarMonitoreo()" class="form-input-glass !py-1 !px-2 text-xs font-bold text-slate-700 dark:text-slate-200">
-                <option value="TODOS">Todos los Checklists</option>
-              </select>
-            </div>
-
-            <!-- ROLES INSTITUCIONALES (ADMIN_DIRECTORIO & PLANTILLA) -->
-            <div class="min-w-[130px] max-w-[170px]">
-              <select id="filtro-mon-area" onchange="filtrarMonitoreo()" class="form-input-glass !py-1 !px-2 text-xs">
-                <option value="TODOS">Todos los Roles</option>
-                <option value="Director de Sede">Director de Sede / Tutores</option>
-                <option value="Sistemas">Sistemas</option>
-                <option value="Gestión de Procesos">Gestión de Procesos</option>
-                <option value="Ventas">Ventas</option>
-                <option value="Evaluación y Control">Evaluación y Control</option>
-                <option value="Producción">Producción</option>
-                <option value="Digitalización">Digitalización</option>
-              </select>
-            </div>
-
-            <!-- SEDE -->
-            <div class="w-[110px]">
-              <select id="filtro-mon-sede" onchange="filtrarMonitoreo()" class="form-input-glass !py-1 !px-2 text-xs">
-                <option value="TODAS">Sedes (Todas)</option>
-                <option value="LCE">LCE</option>
-                <option value="SJL">SJL</option>
-                <option value="IND">IND</option>
-                <option value="COM">COM</option>
-                <option value="SAN">SAN</option>
-                <option value="PTP">PTP</option>
-                <option value="VMT">VMT</option>
-              </select>
-            </div>
-
-            <!-- ETAPA -->
-            <div class="w-[120px]">
-              <select id="filtro-mon-etapa" onchange="filtrarMonitoreo()" class="form-input-glass !py-1 !px-2 text-xs">
-                <option value="TODAS">Etapas (Todas)</option>
-                <option value="ANTES">Antes de Inicio</option>
-                <option value="DURANTE">1ra Semana</option>
-                <option value="DESPUES">5ta Semana</option>
-              </select>
-            </div>
-
-            <!-- URGENCIA OPERATIVA -->
-            <div class="w-[130px]">
-              <select id="filtro-mon-urgencia" onchange="filtrarMonitoreo()" class="form-input-glass !py-1 !px-2 text-xs font-semibold">
-                <option value="TODAS">Urgencias (Todas)</option>
-                <option value="VENCIDA">🚨 Vencidas</option>
-                <option value="PROXIMA">⚠️ Próximas (48h)</option>
-                <option value="VENCE_HOY">⏰ Vencen Hoy</option>
-                <option value="EN_PLAZO">🟢 En Plazo</option>
-                <option value="COMPLETADA">✅ Completadas</option>
-              </select>
-            </div>
-
-            <!-- RESET -->
-            <button onclick="resetFiltrosMonitoreo()" type="button" class="glass-pill !py-1 !px-2.5 !text-[11px] font-bold text-slate-500 hover:text-blue-600" title="Restablecer Filtros">
-              <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
-              <span class="hidden sm:inline">Limpiar</span>
-            </button>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- 5 KPIS PRINCIPALES: ULTRA CHATAS (SIN TEXTOS DE MÁS, ALTURA MINIMIZADA) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-        
-        <div class="glass-card px-3 py-2 border-l-4 border-l-blue-600 flex items-center justify-between">
-          <span class="text-[10.5px] font-extrabold uppercase text-slate-500 tracking-tight">Avance Real</span>
-          <span class="text-xl font-black text-blue-600 dark:text-blue-400" id="kpi-avance-global">78.6%</span>
-        </div>
-
-        <div class="glass-card px-3 py-2 border-l-4 border-l-emerald-500 flex items-center justify-between">
-          <span class="text-[10.5px] font-extrabold uppercase text-slate-500 tracking-tight">Completadas</span>
-          <span class="text-xl font-black text-emerald-600 dark:text-emerald-400" id="kpi-completadas">33</span>
-        </div>
-
-        <div class="glass-card px-3 py-2 border-l-4 border-l-red-500 flex items-center justify-between">
-          <span class="text-[10.5px] font-extrabold uppercase text-slate-500 tracking-tight">Vencidas</span>
-          <span class="text-xl font-black text-red-600" id="kpi-vencidas">4</span>
-        </div>
-
-        <div onclick="conmutarRadarActividades()" class="glass-card px-3 py-2 border-l-4 border-l-amber-500 flex items-center justify-between cursor-pointer hover:bg-amber-500/10 transition-all group" title="Ver actividades y subactividades con aros de progreso">
-          <span class="text-[10.5px] font-extrabold uppercase text-slate-500 tracking-tight flex items-center gap-1 group-hover:text-amber-600">
-            <span>Vencen Hoy</span> ⚠️
-          </span>
-          <div class="flex items-center gap-1.5">
-            <span class="text-xl font-black text-amber-600 dark:text-amber-400" id="kpi-vencenhoy">5</span>
-            <i id="ico-radar-chevron" class="fa-solid fa-chevron-down text-[10px] text-amber-500 transition-transform"></i>
-          </div>
-        </div>
-
-        <div class="glass-card px-3 py-2 border-l-4 border-l-slate-400 flex items-center justify-between col-span-2 sm:col-span-1">
-          <span class="text-[10.5px] font-extrabold uppercase text-slate-500 tracking-tight">No Aplica</span>
-          <span class="text-xl font-black text-slate-700 dark:text-slate-300" id="kpi-noaplica">3</span>
-        </div>
-
-      </div>
-
       <!-- ========================================================
            VISTA MAESTRA UNIFICADA: MATRIZ TÁCTICA DE CUMPLIMIENTO & EVIDENCIAS
            Una sola vista integrada y sin redundancias para el Director Zonal y Procesos.
@@ -688,147 +571,77 @@
            ======================================================== -->
       <section class="glass-card p-3.5 sm:p-5 space-y-3.5">
         
-        <!-- TOOLBAR DE LA MATRIZ: TÍTULO, ACCIONES DE EXPANSIÓN Y LEYENDA -->
+        <!-- TOOLBAR DE LA MATRIZ: TÍTULO, SELECTOR Y BOTONES DE FILTRO -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-700/80">
           
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm shadow-sm">
-              <i class="fa-solid fa-table-cells text-base"></i>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base shadow-sm shrink-0">
+              <i class="fa-solid fa-table-cells"></i>
             </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap">
-                  Monitoreo de Checklist:
-                </h3>
-                <!-- SELECTOR DESPLEGABLE RÁPIDO DE CHECKLIST ACTIVO -->
-                <div class="relative inline-flex items-center">
-                  <select id="select-monitoreo-checklist-activo" onchange="cambiarChecklistActivoMonitoreo(this.value)" class="pl-7 pr-8 py-1 text-xs font-black rounded-xl bg-white/95 dark:bg-slate-800/95 text-blue-700 dark:text-blue-300 border-2 border-blue-400 dark:border-blue-600 hover:border-blue-500 shadow-2xs focus:outline-none cursor-pointer appearance-none">
-                    <option value="TODOS">Cargando checklists...</option>
-                  </select>
-                  <i class="fa-solid fa-graduation-cap text-blue-600 absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] pointer-events-none"></i>
-                  <i class="fa-solid fa-chevron-down text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] pointer-events-none"></i>
-                </div>
-                <span id="badge-contador-matriz" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200 dark:border-blue-700 shrink-0">
-                  25 actividades • 8 sedes
-                </span>
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-sm font-black text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap">
+                Monitoreo de Checklist:
+              </h3>
+              <!-- SELECTOR DESPLEGABLE RÁPIDO CON GORRITO PERFECTAMENTE ALINEADO Y ESPACIOSO -->
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-slate-800/95 border border-blue-300 dark:border-blue-700 shadow-2xs hover:border-blue-500 transition-all">
+                <i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400 text-sm shrink-0"></i>
+                <select id="select-monitoreo-checklist-activo" onchange="cambiarChecklistActivoMonitoreo(this.value)" class="bg-transparent text-xs font-black text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer pr-1">
+                  <option value="TODOS">Cargando checklists...</option>
+                </select>
+                <i class="fa-solid fa-chevron-down text-slate-400 text-[10px] shrink-0 pointer-events-none"></i>
               </div>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300 font-medium mt-0.5">
-                Supervisión directa por sede y subactividad. Clic en <strong class="text-blue-600 dark:text-blue-400 font-bold">📷</strong> para abrir la evidencia fotográfica sin filtros.
-              </p>
-            </div>
-          </div>
-
-          <!-- BOTÓN COLAPSAR TODO Y LEYENDA TÁCTICA INTERACTIVA CON FILTROS -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            
-            <!-- Botón único de Colapsar Todo -->
-            <div>
-              <button type="button" onclick="conmutarTodasSubactividades(false)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-blue-600 border border-slate-300 dark:border-slate-600 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer" title="Colapsar todas las actividades desplegadas">
-                <i class="fa-solid fa-angles-up text-blue-600 dark:text-blue-400 text-[10px]"></i>
-                <span>Colapsar Todo</span>
-              </button>
-            </div>
-
-            <!-- LEYENDA ELEGANTE DE ESTADOS QUE FUNCIONA TAMBIÉN COMO BOTONES DE FILTRO RÁPIDO -->
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold" id="contenedor-leyenda-filtros">
-              <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-extrabold mr-0.5 hidden xl:inline">
-                <i class="fa-solid fa-filter text-[10px] text-blue-500 mr-0.5"></i> Leyenda / Filtro:
+              <span id="badge-contador-matriz" class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200 dark:border-blue-700 shrink-0">
+                25 actividades • 8 sedes
               </span>
-              <button type="button" id="btn-filtro-matriz-TODOS" onclick="filtrarMatrizPorEstado('TODOS')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 text-[11px] font-bold bg-blue-600 text-white border-blue-600 shadow-xs cursor-pointer" title="Ver todas las actividades">
-                <span>Todos</span>
-              </button>
-              <button type="button" id="btn-filtro-matriz-FOTO" onclick="filtrarMatrizPorEstado('FOTO')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 shadow-2xs cursor-pointer" title="Filtrar actividades con foto o evidencia adjunta">
-                <i class="fa-solid fa-camera text-blue-600 text-[10px]"></i>
-                <span>Con Foto (Clic)</span>
-                <span id="badge-cnt-foto" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 font-extrabold ml-0.5">0</span>
-              </button>
-              <button type="button" id="btn-filtro-matriz-HECHA" onclick="filtrarMatrizPorEstado('HECHA')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-600 shadow-2xs cursor-pointer" title="Filtrar actividades cumplidas">
-                <span class="text-emerald-600 font-black">✓</span>
-                <span>Hecha</span>
-                <span id="badge-cnt-hecha" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 font-extrabold ml-0.5">0</span>
-              </button>
-              <button type="button" id="btn-filtro-matriz-VENCIDA" onclick="filtrarMatrizPorEstado('VENCIDA')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-rose-400 hover:text-rose-600 shadow-2xs cursor-pointer" title="Filtrar actividades vencidas">
-                <span>🚨</span>
-                <span>Vencida</span>
-                <span id="badge-cnt-vencida" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200 font-extrabold ml-0.5">0</span>
-              </button>
-              <button type="button" id="btn-filtro-matriz-NOAPLICA" onclick="filtrarMatrizPorEstado('NOAPLICA')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400 shadow-2xs cursor-pointer" title="Filtrar actividades que no aplican">
-                <span>🔒</span>
-                <span>No Aplica</span>
-                <span id="badge-cnt-noaplica" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-extrabold ml-0.5">0</span>
-              </button>
-              <button type="button" id="btn-filtro-matriz-PENDIENTE" onclick="filtrarMatrizPorEstado('PENDIENTE')" class="px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:text-amber-600 shadow-2xs cursor-pointer" title="Filtrar actividades pendientes en plazo">
-                <span>⏳</span>
-                <span>Pendiente</span>
-                <span id="badge-cnt-pendiente" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 font-extrabold ml-0.5">0</span>
-              </button>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- RESUMEN INTEGRADO DE AVANCE POR ETAPAS (CANTIDAD Y %) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3" id="matriz-etapas-cards-container">
-          
-          <!-- Etapa 1: Antes -->
-          <div onclick="filtrarMatrizPorEtapaDirecta('ANTES')" class="glass-card p-3 rounded-xl border border-blue-200/90 dark:border-blue-900/50 bg-blue-50/50 dark:bg-blue-950/20 hover:border-blue-500 hover:shadow-xs cursor-pointer transition-all flex flex-col justify-between" title="Clic para filtrar actividades de Antes del Inicio">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-black shadow-xs">1</span>
-                <div>
-                  <h4 class="text-xs font-black text-slate-900 dark:text-slate-100 tracking-tight">ANTES DEL INICIO</h4>
-                  <span class="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold" id="matriz-etapa-antes-desc">15 actividades maestras</span>
-                </div>
-              </div>
-              <div class="text-right">
-                <div class="text-base font-black text-blue-700 dark:text-blue-300 leading-tight" id="matriz-etapa-antes-pct">0%</div>
-                <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300" id="matriz-etapa-antes-cant">0 / 0 hechas</div>
-              </div>
-            </div>
-            <div class="w-full bg-slate-200/80 dark:bg-slate-700/80 h-2 rounded-full overflow-hidden mt-2.5">
-              <div id="matriz-etapa-antes-bar" class="bg-blue-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
             </div>
           </div>
 
-          <!-- Etapa 2: Durante -->
-          <div onclick="filtrarMatrizPorEtapaDirecta('DURANTE')" class="glass-card p-3 rounded-xl border border-emerald-200/90 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 hover:border-emerald-500 hover:shadow-xs cursor-pointer transition-all flex flex-col justify-between" title="Clic para filtrar actividades de Durante la 1ra Semana">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-black shadow-xs">2</span>
-                <div>
-                  <h4 class="text-xs font-black text-slate-900 dark:text-slate-100 tracking-tight">DURANTE 1RA SEMANA</h4>
-                  <span class="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold" id="matriz-etapa-durante-desc">8 actividades maestras</span>
-                </div>
-              </div>
-              <div class="text-right">
-                <div class="text-base font-black text-emerald-700 dark:text-emerald-300 leading-tight" id="matriz-etapa-durante-pct">0%</div>
-                <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300" id="matriz-etapa-durante-cant">0 / 0 hechas</div>
-              </div>
-            </div>
-            <div class="w-full bg-slate-200/80 dark:bg-slate-700/80 h-2 rounded-full overflow-hidden mt-2.5">
-              <div id="matriz-etapa-durante-bar" class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
-            </div>
-          </div>
+          <!-- BOTONES DE ACCIÓN RÁPIDA: COLAPSAR TODO, LIMPIAR Y FILTROS POR ESTADO -->
+          <div class="flex flex-wrap items-center gap-2">
+            
+            <!-- Botón Colapsar Todo -->
+            <button type="button" onclick="conmutarTodasSubactividades(false)" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-blue-600 border border-slate-300 dark:border-slate-600 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer" title="Colapsar todas las actividades desplegadas">
+              <i class="fa-solid fa-angles-up text-blue-600 dark:text-blue-400 text-[10px]"></i>
+              <span>Colapsar Todo</span>
+            </button>
 
-          <!-- Etapa 3: Después -->
-          <div onclick="filtrarMatrizPorEtapaDirecta('DESPUES')" class="glass-card p-3 rounded-xl border border-purple-200/90 dark:border-purple-900/50 bg-purple-50/50 dark:bg-purple-950/20 hover:border-purple-500 hover:shadow-xs cursor-pointer transition-all flex flex-col justify-between" title="Clic para filtrar actividades de Después del Inicio">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-black shadow-xs">3</span>
-                <div>
-                  <h4 class="text-xs font-black text-slate-900 dark:text-slate-100 tracking-tight">DESPUÉS DEL INICIO</h4>
-                  <span class="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold" id="matriz-etapa-despues-desc">2 actividades maestras</span>
-                </div>
-              </div>
-              <div class="text-right">
-                <div class="text-base font-black text-purple-700 dark:text-purple-300 leading-tight" id="matriz-etapa-despues-pct">0%</div>
-                <div class="text-[10px] font-bold text-slate-600 dark:text-slate-300" id="matriz-etapa-despues-cant">0 / 0 hechas</div>
-              </div>
-            </div>
-            <div class="w-full bg-slate-200/80 dark:bg-slate-700/80 h-2 rounded-full overflow-hidden mt-2.5">
-              <div id="matriz-etapa-despues-bar" class="bg-purple-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
-            </div>
+            <!-- Botón Limpiar Filtros -->
+            <button type="button" id="btn-filtro-matriz-LIMPIAR" onclick="limpiarFiltrosMatriz()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-blue-600 border border-slate-300 dark:border-slate-600 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer" title="Restablecer todos los filtros">
+              <i class="fa-solid fa-arrow-rotate-left text-slate-400 text-[10px]"></i>
+              <span>Limpiar</span>
+            </button>
+
+            <!-- Botones de Filtro por Estado (Sin texto LEYENDA/FILTRO) -->
+            <button type="button" id="btn-filtro-matriz-FOTO" onclick="filtrarMatrizPorEstado('FOTO')" class="px-2.5 py-1.5 rounded-xl border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 shadow-2xs cursor-pointer" title="Filtrar actividades con foto o evidencia adjunta">
+              <i class="fa-solid fa-camera text-blue-600 text-[10.5px]"></i>
+              <span>Con Foto (Clic)</span>
+              <span id="badge-cnt-foto" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 font-extrabold ml-0.5">0</span>
+            </button>
+
+            <button type="button" id="btn-filtro-matriz-HECHA" onclick="filtrarMatrizPorEstado('HECHA')" class="px-2.5 py-1.5 rounded-xl border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-600 shadow-2xs cursor-pointer" title="Filtrar actividades cumplidas">
+              <span class="text-emerald-600 font-black">✓</span>
+              <span>Hecha</span>
+              <span id="badge-cnt-hecha" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 font-extrabold ml-0.5">0</span>
+            </button>
+
+            <button type="button" id="btn-filtro-matriz-VENCIDA" onclick="filtrarMatrizPorEstado('VENCIDA')" class="px-2.5 py-1.5 rounded-xl border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-rose-400 hover:text-rose-600 shadow-2xs cursor-pointer" title="Filtrar actividades vencidas">
+              <span>🚨</span>
+              <span>Vencida</span>
+              <span id="badge-cnt-vencida" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200 font-extrabold ml-0.5">0</span>
+            </button>
+
+            <button type="button" id="btn-filtro-matriz-NOAPLICA" onclick="filtrarMatrizPorEstado('NOAPLICA')" class="px-2.5 py-1.5 rounded-xl border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400 shadow-2xs cursor-pointer" title="Filtrar actividades que no aplican">
+              <span>🔒</span>
+              <span>No Aplica</span>
+              <span id="badge-cnt-noaplica" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-extrabold ml-0.5">0</span>
+            </button>
+
+            <button type="button" id="btn-filtro-matriz-PENDIENTE" onclick="filtrarMatrizPorEstado('PENDIENTE')" class="px-2.5 py-1.5 rounded-xl border transition-all flex items-center gap-1.5 text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:text-amber-600 shadow-2xs cursor-pointer" title="Filtrar actividades pendientes">
+              <span>⏳</span>
+              <span>Pendiente</span>
+              <span id="badge-cnt-pendiente" class="text-[9.5px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 font-extrabold ml-0.5">0</span>
+            </button>
+
           </div>
 
         </div>
@@ -3104,6 +2917,14 @@
     // ESTADO GLOBAL DE EXPANSIÓN DE SUBACTIVIDADES EN LA MATRIZ TÁCTICA
 
     let filtroEstadoMatriz = 'TODOS';
+
+    function limpiarFiltrosMatriz() {
+      filtroEstadoMatriz = 'TODOS';
+      actividadesExpandidasSet.clear();
+      actualizarEstilosBotonesLeyenda();
+      renderMatrizTacticaMonitoreo();
+      showToast('Filtros restablecidos');
+    }
 
     function filtrarMatrizPorEstado(estado) {
       if (filtroEstadoMatriz === estado) {
