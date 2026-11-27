@@ -696,11 +696,19 @@
               <i class="fa-solid fa-table-cells text-base"></i>
             </div>
             <div>
-              <div class="flex items-center gap-2">
-                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-                  Matriz Táctica Operativa Integral
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 tracking-tight whitespace-nowrap">
+                  Monitoreo de Checklist:
                 </h3>
-                <span id="badge-contador-matriz" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200 dark:border-blue-700">
+                <!-- SELECTOR DESPLEGABLE RÁPIDO DE CHECKLIST ACTIVO -->
+                <div class="relative inline-flex items-center">
+                  <select id="select-monitoreo-checklist-activo" onchange="cambiarChecklistActivoMonitoreo(this.value)" class="pl-7 pr-8 py-1 text-xs font-black rounded-xl bg-white/95 dark:bg-slate-800/95 text-blue-700 dark:text-blue-300 border-2 border-blue-400 dark:border-blue-600 hover:border-blue-500 shadow-2xs focus:outline-none cursor-pointer appearance-none">
+                    <option value="TODOS">Cargando checklists...</option>
+                  </select>
+                  <i class="fa-solid fa-graduation-cap text-blue-600 absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] pointer-events-none"></i>
+                  <i class="fa-solid fa-chevron-down text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] pointer-events-none"></i>
+                </div>
+                <span id="badge-contador-matriz" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200 dark:border-blue-700 shrink-0">
                   25 actividades • 8 sedes
                 </span>
               </div>
@@ -827,7 +835,7 @@
 
         <!-- TABLA MATRIZ TÁCTICA CON SUBACTIVIDADES INTEGRADA -->
         <div class="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-sm max-h-[640px] overflow-y-auto">
-          <table class="w-full text-left text-xs min-w-[980px] border-collapse">
+          <table class="w-full text-left text-xs border-collapse table-fixed min-w-[1050px]">
             <thead class="bg-slate-100/95 dark:bg-slate-800/95 sticky top-0 z-20 text-[11px] font-black uppercase text-slate-800 dark:text-slate-100 tracking-wider border-b-2 border-slate-300 dark:border-slate-700 backdrop-blur-md shadow-xs" id="tabla-matriz-tactica-header">
               <!-- Render dinámico del encabezado con sedes y directores -->
             </thead>
@@ -1907,6 +1915,76 @@
     /**
      * Normaliza cadenas para comparaciones robustas e insensibles a mayúsculas y tildes
      */
+    // DETERMINA LA URGENCIA Y ESTADO VISUAL CON PRIORIDAD DE COLORES:
+    // ROJO: Vencida o Cumplida fuera de tiempo
+    // AMARILLO TINTINEANDO: Vence hoy
+    // VERDE: Cumplida a tiempo
+    // GRIS: No Aplica o En plazo futuro
+    function calcularUrgenciaSubactividad(act, sub, reg, checklistFechaInicio) {
+      if (reg && reg.estado === 'NO APLICA') {
+        return { tipo: 'NOAPLICA', label: '🔒 N/A' };
+      }
+
+      const diasRelativosPorOrden = {
+        1: -7, 2: -3, 3: -3, 4: -3, 5: -3, 6: -3, 7: -3, 8: -3, 9: -3, 10: -3,
+        11: -3, 12: -3, 13: -3, 14: -3, 15: 0, 16: 0, 17: 0, 18: 0, 19: 7, 20: 7,
+        21: 7, 22: 7, 23: 18, 24: 14, 25: 18
+      };
+
+      const offsetDias = (sub && sub.diasRelativos !== undefined)
+        ? sub.diasRelativos
+        : (diasRelativosPorOrden[act.orden] !== undefined ? diasRelativosPorOrden[act.orden] : 0);
+
+      const fechaBaseStr = checklistFechaInicio 
+        || (MOCK_STATE.checklist && MOCK_STATE.checklist.fechaInicio) 
+        || (MOCK_STATE.historialChecklists && MOCK_STATE.historialChecklists[0] && MOCK_STATE.historialChecklists[0].fechaInicio) 
+        || '2026-11-30';
+
+      let fechaLimite = new Date();
+      try {
+        const [y, m, d] = fechaBaseStr.split('-').map(Number);
+        fechaLimite = new Date(y, m - 1, d);
+        fechaLimite.setDate(fechaLimite.getDate() + offsetDias);
+      } catch(e) {
+        fechaLimite = new Date();
+      }
+
+      const horaStr = (sub && sub.hora) || '18:00';
+      const [hh, mm] = horaStr.split(':').map(Number);
+      fechaLimite.setHours(hh || 18, mm || 0, 0, 0);
+
+      const ahora = new Date();
+      const fechaLimYMD = fechaLimite.toISOString().split('T')[0];
+      const ahoraYMD = ahora.toISOString().split('T')[0];
+
+      const estaCompletada = reg && (reg.estado === 'COMPLETADA' || reg.estado === 'HECHO');
+
+      if (estaCompletada) {
+        let fueTarde = false;
+        if (reg.fecha) {
+          try {
+            const fechaReg = new Date(reg.fecha);
+            if (!isNaN(fechaReg.getTime()) && fechaReg > fechaLimite) {
+              fueTarde = true;
+            }
+          } catch(e) {}
+        }
+        if (fueTarde) {
+          return { tipo: 'FUERA_TIEMPO', label: '⚠️ Tarde ✓', tieneFoto: !!(reg.evidencia && reg.evidencia.trim()) };
+        }
+        return { tipo: 'CUMPLIDA_A_TIEMPO', label: '✓ Hecha', tieneFoto: !!(reg.evidencia && reg.evidencia.trim()) };
+      }
+
+      // Si no está completada:
+      if (ahora > fechaLimite) {
+        return { tipo: 'VENCIDA', label: '🚨 Vencida' };
+      }
+      if (fechaLimYMD === ahoraYMD) {
+        return { tipo: 'VENCE_HOY', label: '⏳ Vence Hoy' };
+      }
+      return { tipo: 'EN_PLAZO', label: 'En Plazo' };
+    }
+
     function normalizarTexto(txt) {
       return (txt || '')
         .toString()
@@ -2237,31 +2315,51 @@
     }
 
     function actualizarSelectFiltroMonitoreo() {
-      const select = document.getElementById('filtro-mon-checklist');
-      if (!select) return;
-      const valActual = select.value;
-      select.innerHTML = '<option value="TODOS">Todos los Checklists</option>';
-      MOCK_STATE.historialChecklists.forEach(chk => {
-        const opt = document.createElement('option');
-        opt.value = chk.id;
-        
-        // Formato breve y concreto: "UNMSM • Inicio 03/11/2026"
-        let fFmt = chk.fechaInicio || '';
-        if (fFmt.includes('-')) {
-          const p = fFmt.split('-');
-          if (p.length === 3) fFmt = `${p[2]}/${p[1]}/${p[0]}`;
+      const selects = [
+        document.getElementById('filtro-mon-checklist'),
+        document.getElementById('select-monitoreo-checklist-activo')
+      ].filter(Boolean);
+
+      if (selects.length === 0) return;
+
+      selects.forEach(select => {
+        const valActual = select.value;
+        select.innerHTML = '<option value="TODOS">Todos los Checklists</option>';
+        (MOCK_STATE.historialChecklists || []).forEach(chk => {
+          const opt = document.createElement('option');
+          opt.value = chk.id;
+          
+          let fFmt = chk.fechaInicio || '';
+          if (fFmt.includes('-')) {
+            const p = fFmt.split('-');
+            if (p.length === 3) fFmt = `${p[2]}/${p[1]}/${p[0]}`;
+          }
+          const uni = chk.universidad || 'UNMSM';
+          opt.textContent = `${uni} • Inicio ${fFmt}`;
+          select.appendChild(opt);
+        });
+        if (valActual && Array.from(select.options).some(o => o.value === valActual)) {
+          select.value = valActual;
+        } else if (MOCK_STATE.historialChecklists && MOCK_STATE.historialChecklists.length > 0) {
+          select.value = MOCK_STATE.historialChecklists[0].id;
+        } else {
+          select.value = 'TODOS';
         }
-        const uni = chk.universidad || 'UNMSM';
-        opt.textContent = `${uni} • Inicio ${fFmt}`;
-        select.appendChild(opt);
       });
-      if (valActual && Array.from(select.options).some(o => o.value === valActual)) {
-        select.value = valActual;
-      } else if (MOCK_STATE.historialChecklists.length > 0) {
-        select.value = MOCK_STATE.historialChecklists[0].id;
-      } else {
-        select.value = 'TODOS';
+    }
+
+    function cambiarChecklistActivoMonitoreo(chkId) {
+      const selectTop = document.getElementById('filtro-mon-checklist');
+      if (selectTop) selectTop.value = chkId;
+      const selectActivo = document.getElementById('select-monitoreo-checklist-activo');
+      if (selectActivo) selectActivo.value = chkId;
+
+      const match = (MOCK_STATE.historialChecklists || []).find(c => c.id === chkId);
+      if (match) {
+        MOCK_STATE.checklist = match;
       }
+      filtrarMonitoreo();
+      showToast('Cambiado a: ' + (match ? (match.universidad + ' ' + (match.fechaInicio || '')) : chkId), 'info');
     }
 
     // 25 ACTIVIDADES MAESTRAS OFICIALES (PLANTILLA NORMALIZADA A-FOR-SERV-0104 v03)
@@ -3072,13 +3170,22 @@
       const fEtapa = document.getElementById('filtro-mon-etapa')?.value || 'TODAS';
       const fSede = document.getElementById('filtro-mon-sede')?.value || 'TODAS';
 
-      // 8 sedes oficiales Vonex (excluye cualquier sede 'TODAS' o nula)
+      // Sincronizar el select de la cabecera si difiere
+      const selCabecera = document.getElementById('select-monitoreo-checklist-activo');
+      if (selCabecera && selCabecera.value !== fChk) {
+        selCabecera.value = fChk;
+      }
+
+      const chkActual = (MOCK_STATE.historialChecklists || []).find(c => c.id === fChk) || MOCK_STATE.checklist;
+      const chkFechaInicio = chkActual ? chkActual.fechaInicio : null;
+
+      // 8 sedes oficiales Vonex
       const SEDES_CODIGOS_OFICIALES = ['LCE', 'SJL', 'IND', 'HDM', 'SAN', 'COM', 'PTP', 'VMT'];
       const sedesLista = (fSede !== 'TODAS') 
         ? [fSede] 
         : SEDES_CODIGOS_OFICIALES;
 
-      // 1. CÁLCULO DE AVANCE POR ETAPAS (CANTIDAD Y %) Y CONTEOS DE LEYENDA
+      // 1. CÁLCULO DE AVANCE POR ETAPAS Y CONTEOS DE LEYENDA
       const etapasKeys = ['ANTES', 'DURANTE', 'DESPUES'];
       const metricasEtapas = {
         ANTES: { totalEval: 0, hechas: 0, noaplica: 0, vencidas: 0, aplicables: 0, pct: 0 },
@@ -3100,26 +3207,26 @@
         subsAct.forEach(sub => {
           sedesLista.forEach(sCod => {
             const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
-            const st = reg.estado || 'PENDIENTE';
+            const urg = calcularUrgenciaSubactividad(act, sub, reg, chkFechaInicio);
             const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
 
             if (hasEvi) cntFoto++;
-            if (st === 'COMPLETADA') cntHecha++;
-            else if (st === 'VENCIDA') cntVencida++;
-            else if (st === 'NO APLICA') cntNoAplica++;
+            if (urg.tipo === 'CUMPLIDA_A_TIEMPO' || urg.tipo === 'FUERA_TIEMPO') cntHecha++;
+            else if (urg.tipo === 'VENCIDA') cntVencida++;
+            else if (urg.tipo === 'NOAPLICA') cntNoAplica++;
             else cntPendiente++;
 
             if (metricasEtapas[act.etapa]) {
               metricasEtapas[act.etapa].totalEval++;
-              if (st === 'COMPLETADA') metricasEtapas[act.etapa].hechas++;
-              else if (st === 'NO APLICA') metricasEtapas[act.etapa].noaplica++;
-              else if (st === 'VENCIDA') metricasEtapas[act.etapa].vencidas++;
+              if (urg.tipo === 'CUMPLIDA_A_TIEMPO' || urg.tipo === 'FUERA_TIEMPO') metricasEtapas[act.etapa].hechas++;
+              else if (urg.tipo === 'NOAPLICA') metricasEtapas[act.etapa].noaplica++;
+              else if (urg.tipo === 'VENCIDA') metricasEtapas[act.etapa].vencidas++;
             }
           });
         });
       });
 
-      // Actualizar contadores numéricos en los botones de leyenda/filtro
+      // Actualizar contadores de los botones de leyenda
       const bFoto = document.getElementById('badge-cnt-foto');
       if (bFoto) bFoto.textContent = cntFoto;
       const bHecha = document.getElementById('badge-cnt-hecha');
@@ -3131,7 +3238,7 @@
       const bPendiente = document.getElementById('badge-cnt-pendiente');
       if (bPendiente) bPendiente.textContent = cntPendiente;
 
-      // Actualizar tarjetas de avance de etapas (cantidad y %)
+      // Actualizar tarjetas de avance de etapas
       etapasKeys.forEach(eKey => {
         const m = metricasEtapas[eKey];
         m.aplicables = Math.max(0, m.totalEval - m.noaplica);
@@ -3145,7 +3252,7 @@
         if (elBar) elBar.style.width = `${m.pct}%`;
       });
 
-      // 2. FILTRADO DE ACTIVIDADES (POR ETAPA, POR ÁREA Y POR LEYENDA/ESTADO)
+      // 2. FILTRADO DE ACTIVIDADES
       let actividades = DESGLOSE_MAESTRO_ACTIVIDADES;
       if (fEtapa !== 'TODAS') {
         actividades = actividades.filter(a => a.etapa === fEtapa);
@@ -3156,7 +3263,6 @@
         });
       }
 
-      // Filtro interactivo de la leyenda (FOTO, HECHA, VENCIDA, NOAPLICA, PENDIENTE)
       if (filtroEstadoMatriz !== 'TODOS') {
         actividades = actividades.filter(act => {
           const subsAct = (fArea === 'TODOS')
@@ -3166,20 +3272,18 @@
           return subsAct.some(sub => {
             return sedesLista.some(sCod => {
               const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
-              const st = reg.estado || 'PENDIENTE';
+              const urg = calcularUrgenciaSubactividad(act, sub, reg, chkFechaInicio);
               const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
 
               if (filtroEstadoMatriz === 'FOTO') return hasEvi;
-              if (filtroEstadoMatriz === 'HECHA') return st === 'COMPLETADA';
-              if (filtroEstadoMatriz === 'VENCIDA') return st === 'VENCIDA';
-              if (filtroEstadoMatriz === 'NOAPLICA') return st === 'NO APLICA';
-              if (filtroEstadoMatriz === 'PENDIENTE') return st === 'PENDIENTE';
+              if (filtroEstadoMatriz === 'HECHA') return urg.tipo === 'CUMPLIDA_A_TIEMPO' || urg.tipo === 'FUERA_TIEMPO';
+              if (filtroEstadoMatriz === 'VENCIDA') return urg.tipo === 'VENCIDA' || urg.tipo === 'FUERA_TIEMPO';
+              if (filtroEstadoMatriz === 'NOAPLICA') return urg.tipo === 'NOAPLICA';
+              if (filtroEstadoMatriz === 'PENDIENTE') return urg.tipo === 'EN_PLAZO' || urg.tipo === 'VENCE_HOY';
               return true;
             });
           });
         });
-
-        // Al filtrar por un estado específico de la leyenda, auto-expandir las actividades coincidentes
         actividades.forEach(a => actividadesExpandidasSet.add(a.id));
       }
 
@@ -3188,15 +3292,15 @@
         badgeContador.textContent = `${actividades.length} actividades • ${sedesLista.length} sedes`;
       }
 
-      // 3. RENDERIZADO DEL ENCABEZADO CON LAS SEDES Y DIRECTORES REALES
+      // 3. ENCABEZADO CON ANCHOS FIJOS (table-fixed)
       if (thead) {
         thead.innerHTML = `
           <tr>
-            <th class="py-3 px-3 w-10 text-center text-slate-900 dark:text-slate-100 font-extrabold border-b border-slate-300 dark:border-slate-700">N°</th>
-            <th class="py-3 px-3 text-slate-900 dark:text-slate-100 font-black tracking-wide border-b border-slate-300 dark:border-slate-700 min-w-[280px]">
+            <th class="py-3 px-2 w-10 text-center text-slate-900 dark:text-slate-100 font-extrabold border-b border-slate-300 dark:border-slate-700">N°</th>
+            <th class="py-3 px-3 text-slate-900 dark:text-slate-100 font-black tracking-wide border-b border-slate-300 dark:border-slate-700 w-[360px] max-w-[380px]">
               ACTIVIDAD & SUBACTIVIDAD
             </th>
-            <th class="py-3 px-2 text-center w-28 text-slate-800 dark:text-slate-200 font-extrabold border-b border-slate-300 dark:border-slate-700">
+            <th class="py-3 px-2 text-center w-24 text-slate-800 dark:text-slate-200 font-extrabold border-b border-slate-300 dark:border-slate-700 truncate">
               RESPONSABLE
             </th>
             <th class="py-3 px-2 text-center w-20 text-slate-800 dark:text-slate-200 font-extrabold border-b border-slate-300 dark:border-slate-700">
@@ -3206,9 +3310,9 @@
               const infoSede = (MOCK_STATE.sedes || []).find(s => s.cod === sCod) || { nombre: sCod, director: sCod, pct: 0 };
               const dirNombre = (infoSede.director || '').split(' ')[0] || sCod;
               return `
-                <th class="py-2.5 px-2 text-center w-20 font-black border-l border-b border-slate-300 dark:border-slate-700 bg-blue-50/60 dark:bg-blue-950/40">
+                <th class="py-2.5 px-1 text-center w-20 font-black border-l border-b border-slate-300 dark:border-slate-700 bg-blue-50/60 dark:bg-blue-950/40">
                   <div class="text-blue-700 dark:text-blue-300 font-black text-xs leading-tight">${sCod}</div>
-                  <div class="text-[10px] font-bold text-slate-700 dark:text-slate-200 truncate max-w-[70px] mx-auto leading-tight" title="${infoSede.director || sCod}">${dirNombre}</div>
+                  <div class="text-[9.5px] font-bold text-slate-700 dark:text-slate-200 truncate max-w-[70px] mx-auto leading-tight" title="${infoSede.director || sCod}">${dirNombre}</div>
                   <span class="text-[9.5px] font-black text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 rounded px-1.5 py-0.2 mt-0.5 inline-block">${infoSede.pct || 0}%</span>
                 </th>
               `;
@@ -3225,11 +3329,11 @@
         return;
       }
 
-      // 4. RENDERIZADO FILA POR FILA (CON SEPARADORES DE ETAPA)
+      // 4. RENDERIZADO FILAS
       let ultimaEtapaRender = null;
 
       actividades.forEach((act, idx) => {
-        // Separador de Etapa dentro de la tabla (cuando no está filtrado por una sola etapa)
+        // Banner de etapa
         if (fEtapa === 'TODAS' && act.etapa !== ultimaEtapaRender) {
           ultimaEtapaRender = act.etapa;
           const mEtapa = metricasEtapas[act.etapa] || { hechas: 0, aplicables: 0, pct: 0 };
@@ -3287,26 +3391,42 @@
           toggleExpandirActividadMatriz(act.id);
         };
 
-        // Resumen por sede para la actividad
+        // Resumen por sede para la actividad con semántica ejecutiva de colores:
+        // ROJO = Vencida o Fuera de tiempo
+        // AMARILLO TINTINEANDO = Vence hoy
+        // VERDE = 100% completada a tiempo
+        // GRIS = N/A o guion discreto para pendiente futura
         const celdasActSedesHtml = sedesLista.map(sCod => {
-          let subsHechas = 0;
-          let subsNoAplica = 0;
+          let subsHechasATiempo = 0;
+          let subsFueraTiempo = 0;
           let subsVencidas = 0;
+          let subsVenceHoy = 0;
+          let subsNoAplica = 0;
           let tieneFotoAlguna = false;
 
           subactividadesFiltradas.forEach(sub => {
             const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
-            if (reg.estado === 'COMPLETADA') {
-              subsHechas++;
+            const urg = calcularUrgenciaSubactividad(act, sub, reg, chkFechaInicio);
+
+            if (urg.tieneFoto || (reg.evidencia && reg.evidencia.trim())) {
+              tieneFotoAlguna = true;
+            }
+
+            if (urg.tipo === 'NOAPLICA') {
+              subsNoAplica++;
+            } else if (urg.tipo === 'FUERA_TIEMPO') {
+              subsFueraTiempo++;
               totalSubsCompletadas++;
               totalSubsAplicables++;
-              if (reg.evidencia && !tieneFotoAlguna) {
-                tieneFotoAlguna = true;
-              }
-            } else if (reg.estado === 'NO APLICA') {
-              subsNoAplica++;
-            } else if (reg.estado === 'VENCIDA') {
+            } else if (urg.tipo === 'CUMPLIDA_A_TIEMPO') {
+              subsHechasATiempo++;
+              totalSubsCompletadas++;
+              totalSubsAplicables++;
+            } else if (urg.tipo === 'VENCIDA') {
               subsVencidas++;
+              totalSubsAplicables++;
+            } else if (urg.tipo === 'VENCE_HOY') {
+              subsVenceHoy++;
               totalSubsAplicables++;
             } else {
               totalSubsAplicables++;
@@ -3314,41 +3434,59 @@
           });
 
           const totalS = subactividadesFiltradas.length;
+          const totalHechasAct = subsHechasATiempo + subsFueraTiempo;
 
           if (subsNoAplica === totalS && totalS > 0) {
             return `
-              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
-                <span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold text-slate-600 dark:text-slate-400 bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600">🔒 N/A</span>
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 w-20">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold text-slate-500 bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600">🔒 N/A</span>
               </td>
             `;
-          } else if (subsHechas === totalS && totalS > 0) {
+          } else if (subsVencidas > 0 || subsFueraTiempo > 0) {
+            // ROJO: Actividad vencida o marcada fuera de tiempo
+            const txt = subsVencidas > 0 ? '🚨 Vencida' : '⚠️ Fuera plazo';
             return `
-              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 w-20">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700 text-[10px] font-black animate-pulse shadow-xs">
+                  ${tieneFotoAlguna ? '<i class="fa-solid fa-camera text-rose-600 text-[9px]"></i>' : ''}
+                  <span>${txt}</span>
+                </span>
+              </td>
+            `;
+          } else if (subsVenceHoy > 0 && totalHechasAct < totalS) {
+            // AMARILLO TINTINEANDO: Vence hoy
+            return `
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 w-20">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-600 text-[10px] font-black animate-pulse shadow-xs">
+                  <span>⏳ Hoy</span>
+                </span>
+              </td>
+            `;
+          } else if (totalHechasAct === totalS && totalS > 0) {
+            // VERDE: 100% completada a tiempo
+            return `
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 w-20">
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 text-[10.5px] font-black shadow-2xs">
-                  ${tieneFotoAlguna ? `<i class="fa-solid fa-camera text-blue-600 text-[9.5px]"></i>` : ''}
-                  <span>${subsHechas}/${totalS} ✓</span>
+                  ${tieneFotoAlguna ? '<i class="fa-solid fa-camera text-blue-600 text-[9.5px]"></i>' : ''}
+                  <span>✓</span>
                 </span>
               </td>
             `;
-          } else if (subsHechas > 0) {
+          } else if (totalHechasAct > 0) {
+            // Parcial en plazo
             return `
-              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700 text-[10.5px] font-black">
-                  ${tieneFotoAlguna ? `<i class="fa-solid fa-camera text-blue-600 text-[9.5px]"></i>` : ''}
-                  <span>${subsHechas}/${totalS}</span>
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 w-20">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                  ${tieneFotoAlguna ? '<i class="fa-solid fa-camera text-blue-600 text-[9px]"></i>' : ''}
+                  <span>${totalHechasAct}/${totalS}</span>
                 </span>
-              </td>
-            `;
-          } else if (subsVencidas > 0) {
-            return `
-              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700">
-                <span class="inline-block px-1.5 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700 text-[10px] font-black animate-pulse">🚨 Vencida</span>
               </td>
             `;
           } else {
+            // Pendiente futura (sin saturar con números)
             return `
-              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 text-slate-400 font-semibold text-[10.5px]">
-                0/${totalS}
+              <td class="py-2.5 px-1 text-center border-l border-slate-200/80 dark:border-slate-700 text-slate-400 font-bold text-xs w-20" title="En plazo futuro">
+                —
               </td>
             `;
           }
@@ -3357,37 +3495,37 @@
         const pctAct = totalSubsAplicables > 0 ? Math.round((totalSubsCompletadas / totalSubsAplicables) * 100) : 0;
 
         trAct.innerHTML = `
-          <td class="py-2.5 px-2 text-center">
+          <td class="py-2.5 px-2 text-center w-10">
             <button type="button" class="w-6 h-6 rounded-md bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 flex items-center justify-center text-[10px] font-bold shadow-2xs hover:bg-blue-50">
               <i class="fa-solid ${estaExpandida ? 'fa-chevron-down text-blue-600' : 'fa-chevron-right'}"></i>
             </button>
           </td>
-          <td class="py-2.5 px-3">
+          <td class="py-2.5 px-3 w-[360px] max-w-[380px]">
             <div class="flex items-center gap-2">
-              <span class="font-extrabold text-xs text-slate-900 dark:text-slate-100">
+              <span class="font-extrabold text-xs text-slate-900 dark:text-slate-100 break-words whitespace-normal leading-tight">
                 ${act.nombre}
               </span>
-              <span class="text-[9.5px] font-black px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
-                ${subactividadesFiltradas.length} subactividades
+              <span class="text-[9.5px] font-black px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 shrink-0">
+                ${subactividadesFiltradas.length} subact.
               </span>
             </div>
           </td>
-          <td class="py-2.5 px-2 text-center text-xs font-bold text-slate-800 dark:text-slate-200">
-            ${act.responsable || act.area}
+          <td class="py-2.5 px-2 text-center text-xs font-bold text-slate-800 dark:text-slate-200 w-24 truncate" title="${act.responsable || act.area}">
+            ${(act.responsable || act.area).replace('Gestión de ', '')}
           </td>
-          <td class="py-2.5 px-2 text-center">
+          <td class="py-2.5 px-2 text-center w-20">
             <span class="px-2 py-0.5 rounded text-[9.5px] font-black uppercase ${etapaBadge}">
               ${etapaNombre}
             </span>
           </td>
           ${celdasActSedesHtml}
-          <td class="py-2.5 px-2 text-center font-black text-xs border-l border-slate-200 dark:border-slate-700 ${pctAct === 100 ? 'text-emerald-700 dark:text-emerald-400 font-black' : 'text-slate-800 dark:text-slate-200'}">
+          <td class="py-2.5 px-2 text-center font-black text-xs border-l border-slate-200 dark:border-slate-700 w-20 ${pctAct === 100 ? 'text-emerald-700 dark:text-emerald-400 font-black' : 'text-slate-800 dark:text-slate-200'}">
             ${pctAct}%
           </td>
         `;
         tbody.appendChild(trAct);
 
-        // Filas Nivel 2: Subactividades (solo si la actividad está expandida)
+        // Filas Nivel 2: Subactividades (con texto controlado que NO genera scroll horizontal)
         if (estaExpandida) {
           subactividadesFiltradas.forEach((sub, sIdx) => {
             const trSub = document.createElement('tr');
@@ -3398,15 +3536,15 @@
 
             const celdasSubSedesHtml = sedesLista.map(sCod => {
               const reg = obtenerEstadoSubactividad(act, sub, sCod, fChk);
-              const st = reg.estado || 'PENDIENTE';
+              const urg = calcularUrgenciaSubactividad(act, sub, reg, chkFechaInicio);
               const hasEvi = !!(reg.evidencia && reg.evidencia.trim());
 
-              if (st === 'COMPLETADA') {
+              if (urg.tipo === 'CUMPLIDA_A_TIEMPO') {
                 subsCompletadasFila++;
                 subsAplicablesFila++;
                 if (hasEvi) {
                   return `
-                    <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
+                    <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 w-20">
                       <button type="button" onclick="abrirVisorEvidencia('${act.id}', '${sCod}', '${encodeURIComponent(reg.evidencia)}', '${encodeURIComponent(sub.texto || act.nombre)}', '${encodeURIComponent(reg.usuario || sub.area || act.responsable)}', '${reg.fecha || ''}')" class="mx-auto px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/70 dark:hover:bg-emerald-800 text-emerald-900 dark:text-emerald-100 border border-emerald-300 dark:border-emerald-600 font-black text-[10px] flex items-center justify-center gap-1 shadow-2xs hover:scale-105 transition-all cursor-pointer" title="Ver foto de ${sCod} (clic directo)">
                         <i class="fa-solid fa-camera text-blue-600 text-[9.5px]"></i>
                         <span>✓</span>
@@ -3415,29 +3553,47 @@
                   `;
                 } else {
                   return `
-                    <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
-                      <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 text-[10px] font-black" title="Completada sin foto">✓</span>
+                    <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 w-20">
+                      <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 text-[10px] font-black" title="Completada a tiempo">✓</span>
                     </td>
                   `;
                 }
-              } else if (st === 'NO APLICA') {
+              } else if (urg.tipo === 'FUERA_TIEMPO') {
+                subsCompletadasFila++;
+                subsAplicablesFila++;
                 return `
-                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 w-20">
+                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-300 text-[9.5px] font-bold" title="Marcada fuera de plazo">
+                      ${hasEvi ? `<button type="button" onclick="abrirVisorEvidencia('${act.id}', '${sCod}', '${encodeURIComponent(reg.evidencia)}', '${encodeURIComponent(sub.texto || act.nombre)}', '${encodeURIComponent(reg.usuario || sub.area || act.responsable)}', '${reg.fecha || ''}')" class="hover:underline text-rose-700"><i class="fa-solid fa-camera text-rose-600 text-[9px]"></i></button>` : ''}
+                      <span>⚠️ Tarde ✓</span>
+                    </span>
+                  </td>
+                `;
+              } else if (urg.tipo === 'NOAPLICA') {
+                return `
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 w-20">
                     <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" title="${reg.nota || 'No aplica'}">🔒 N/A</span>
                   </td>
                 `;
-              } else if (st === 'VENCIDA') {
+              } else if (urg.tipo === 'VENCIDA') {
                 subsAplicablesFila++;
                 return `
-                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800">
-                    <span class="inline-block px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 border border-rose-300 text-[10px] font-black animate-pulse" title="Vencida">🚨</span>
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 w-20">
+                    <span class="inline-block px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 border border-rose-300 text-[10px] font-black animate-pulse" title="Vencida">🚨 Vencida</span>
+                  </td>
+                `;
+              } else if (urg.tipo === 'VENCE_HOY') {
+                subsAplicablesFila++;
+                return `
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 w-20">
+                    <span class="inline-block px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-200 border border-amber-300 dark:border-amber-600 text-[10px] font-black animate-pulse shadow-xs" title="Vence hoy a las ${sub.hora || '18:00'}">⏳ Hoy</span>
                   </td>
                 `;
               } else {
                 subsAplicablesFila++;
                 return `
-                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 text-slate-400 text-[11px]">
-                    ⏳
+                  <td class="py-2 px-1 text-center border-l border-slate-100 dark:border-slate-800 text-slate-400 font-bold text-xs w-20" title="En plazo futuro">
+                    —
                   </td>
                 `;
               }
@@ -3446,27 +3602,27 @@
             const pctSubFila = subsAplicablesFila > 0 ? Math.round((subsCompletadasFila / subsAplicablesFila) * 100) : 0;
 
             trSub.innerHTML = `
-              <td class="py-2 px-2 text-center text-slate-400 font-bold text-[10px]">
+              <td class="py-2 px-2 text-center text-slate-400 font-bold text-[10px] w-10">
                 ↳
               </td>
-              <td class="py-2 px-3">
-                <div class="pl-4 flex items-center gap-2">
-                  <span class="font-mono text-[10px] font-bold text-blue-600 dark:text-blue-400 shrink-0">
+              <td class="py-2 px-3 w-[360px] max-w-[380px]">
+                <div class="pl-3 flex items-start gap-1.5">
+                  <span class="font-mono text-[10px] font-bold text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
                     ${num}.${sub.orden || (sIdx + 1)}
                   </span>
-                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate" title="${sub.texto}">
+                  <div class="text-[11px] font-semibold text-slate-800 dark:text-slate-200 break-words whitespace-normal leading-snug">
                     ${sub.texto}
-                  </span>
+                  </div>
                 </div>
               </td>
-              <td class="py-2 px-2 text-center text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
-                ${sub.area || act.responsable}
+              <td class="py-2 px-2 text-center text-[10.5px] font-medium text-slate-600 dark:text-slate-300 w-24 truncate" title="${sub.area || act.responsable}">
+                ${(sub.area || act.responsable).replace('Gestión de ', '')}
               </td>
-              <td class="py-2 px-2 text-center text-[10px] font-bold text-slate-500 dark:text-slate-400">
+              <td class="py-2 px-2 text-center text-[10px] font-bold text-slate-500 dark:text-slate-400 w-20">
                 ⏰ ${sub.hora || '18:00'}
               </td>
               ${celdasSubSedesHtml}
-              <td class="py-2 px-2 text-center font-bold text-[10.5px] border-l border-slate-100 dark:border-slate-800 ${pctSubFila === 100 ? 'text-emerald-700 font-black' : 'text-slate-600 dark:text-slate-400'}">
+              <td class="py-2 px-2 text-center font-bold text-[10.5px] border-l border-slate-100 dark:border-slate-800 w-20 ${pctSubFila === 100 ? 'text-emerald-700 font-black' : 'text-slate-600 dark:text-slate-400'}">
                 ${pctSubFila}%
               </td>
             `;
